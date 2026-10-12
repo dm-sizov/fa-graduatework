@@ -1,0 +1,43 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# VCS & local tooling
+.git
+.gitignore
+.vscode
+.idea
+
+# Python caches & virtualenvs
+.venv
+venv
+**/__pycache__
+*.py[cod]
+*$py.class
+*.egg-info
+src/*.egg-info
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.hypothesis
+.coverage
+.coverage.*
+coverage.xml
+htmlcov
+dist
+build
+
+# Frontend build artifacts & dependencies
+web/node_modules
+web/dist
+web/.vite
+
+# Runtime data, uploads, backups & docs/tests
+data
+uploads
+*.sql
+*.dump
+*.bak
+docs
+tests
