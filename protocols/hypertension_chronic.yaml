@@ -1,0 +1,400 @@
+slug: hypertension_chronic
+version: "1.0.0"
+title: "Сопровождение при артериальной гипертензии (иллюстративный)"
+specialty: "cardiology"
+is_illustrative: true
+disclaimer: "Иллюстративный учебный протокол исследовательского прототипа. Не является клинической рекомендацией и не заменяет очную консультацию врача."
+default_timezone: "Europe/Moscow"
+
+plan_items:
+  - key: morning_antihypertensive
+    kind: medication
+    title: "Утренний приём препарата от давления"
+    instructions: "Примите утренний препарат по назначению врача. Не меняйте схему и не прерывайте приём самостоятельно."
+    schedule:
+      times:
+        - "08:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+      duration_days: 90
+    window_minutes: 90
+    remind_policy:
+      repeat_count: 2
+      repeat_every_min: 20
+      max_snoozes: 2
+      snooze_minutes: 15
+    escalation_policy:
+      consecutive_misses: 3
+      rate_threshold: 0.7
+      rate_window_days: 7
+
+  - key: evening_antihypertensive
+    kind: medication
+    title: "Вечерний приём препарата от давления"
+    instructions: "Примите вечерний препарат по назначению врача. Если почувствуете ухудшение, измерьте давление и запишите значения в /metrics."
+    schedule:
+      times:
+        - "20:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+      duration_days: 90
+    window_minutes: 90
+    remind_policy:
+      repeat_count: 2
+      repeat_every_min: 20
+      max_snoozes: 2
+      snooze_minutes: 15
+    escalation_policy:
+      consecutive_misses: 3
+      rate_threshold: 0.7
+      rate_window_days: 7
+
+  - key: bp_measurement
+    kind: measurement
+    title: "Измерение артериального давления и пульса"
+    instructions: "Измерьте давление сидя в покое после 5 минут отдыха и запишите показатели через команду /metrics."
+    schedule:
+      times:
+        - "08:30"
+        - "20:30"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+      duration_days: 90
+    window_minutes: 120
+    remind_policy:
+      repeat_count: 1
+      repeat_every_min: 30
+      max_snoozes: 2
+      snooze_minutes: 20
+    escalation_policy:
+      consecutive_misses: 4
+      rate_threshold: 0.6
+      rate_window_days: 7
+
+checkins:
+  - slug: daily_bp_checkin
+    title: "Ежедневный опрос: давление и самочувствие"
+    schedule:
+      times:
+        - "20:30"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+    questions:
+      - id: systolic_bp
+        type: number
+        required: true
+        min: 60
+        max: 260
+        text: "Какое сейчас верхнее (систолическое) давление в мм рт. ст.?"
+      - id: diastolic_bp
+        type: number
+        required: true
+        min: 35
+        max: 160
+        text: "Нижнее (диастолическое) давление в мм рт. ст.:"
+      - id: pulse
+        type: number
+        required: true
+        min: 30
+        max: 220
+        text: "Частота пульса, уд/мин:"
+      - id: chest_pain_or_neuro
+        type: bool
+        required: true
+        text: "Есть ли сейчас боль или сдавление в груди, выраженная одышка, нарушение речи или слабость в руке либо ноге?"
+      - id: headache_or_dizziness
+        type: choice
+        required: true
+        text: "Есть ли головная боль или головокружение?"
+        options:
+          - value: "none"
+            label: "Нет жалоб"
+          - value: "mild"
+            label: "Лёгкая головная боль или усталость"
+          - value: "severe"
+            label: "Выраженная головная боль, головокружение или мушки перед глазами"
+
+metrics:
+  - key: systolic_bp
+    title: "Систолическое АД"
+    unit: "мм рт. ст."
+    min_value: 60
+    max_value: 260
+    schedule:
+      times:
+        - "08:30"
+        - "20:30"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+  - key: diastolic_bp
+    title: "Диастолическое АД"
+    unit: "мм рт. ст."
+    min_value: 35
+    max_value: 160
+    schedule:
+      times:
+        - "08:30"
+        - "20:30"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+  - key: pulse
+    title: "Пульс"
+    unit: "уд/мин"
+    min_value: 30
+    max_value: 220
+
+triage_default_level: ok
+
+triage_rules:
+  - code: htn_chest_pain_or_neuro
+    priority: 100
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_chest_pain
+    when:
+      source: answer
+      key: chest_pain_or_neuro
+      op: "=="
+      value: true
+
+  - code: htn_crisis_bp
+    priority: 95
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_chest_pain
+    when:
+      any:
+        - source: answer
+          key: systolic_bp
+          op: ">="
+          value: 180
+        - source: metric
+          key: systolic_bp
+          op: ">="
+          value: 180
+        - source: answer
+          key: diastolic_bp
+          op: ">="
+          value: 120
+        - source: metric
+          key: diastolic_bp
+          op: ">="
+          value: 120
+        - source: answer
+          key: pulse
+          op: "<"
+          value: 40
+        - source: metric
+          key: pulse
+          op: "<"
+          value: 40
+        - source: answer
+          key: pulse
+          op: ">="
+          value: 150
+        - source: metric
+          key: pulse
+          op: ">="
+          value: 150
+
+  - code: htn_high_bp_contact
+    priority: 65
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_default
+    when:
+      any:
+        - all:
+            - source: answer
+              key: systolic_bp
+              op: ">="
+              value: 160
+            - source: answer
+              key: systolic_bp
+              op: "<"
+              value: 180
+        - all:
+            - source: metric
+              key: systolic_bp
+              op: ">="
+              value: 160
+            - source: metric
+              key: systolic_bp
+              op: "<"
+              value: 180
+        - all:
+            - source: answer
+              key: diastolic_bp
+              op: ">="
+              value: 100
+            - source: answer
+              key: diastolic_bp
+              op: "<"
+              value: 120
+        - all:
+            - source: metric
+              key: diastolic_bp
+              op: ">="
+              value: 100
+            - source: metric
+              key: diastolic_bp
+              op: "<"
+              value: 120
+        - source: answer
+          key: systolic_bp
+          op: "<"
+          value: 90
+        - source: metric
+          key: systolic_bp
+          op: "<"
+          value: 90
+        - source: answer
+          key: diastolic_bp
+          op: "<"
+          value: 50
+        - source: metric
+          key: diastolic_bp
+          op: "<"
+          value: 50
+
+  - code: htn_pulse_or_severe_symptom
+    priority: 60
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_default
+    when:
+      any:
+        - source: answer
+          key: pulse
+          op: "<"
+          value: 50
+        - source: metric
+          key: pulse
+          op: "<"
+          value: 50
+        - source: answer
+          key: pulse
+          op: ">="
+          value: 120
+        - source: metric
+          key: pulse
+          op: ">="
+          value: 120
+        - source: answer
+          key: headache_or_dizziness
+          op: "=="
+          value: "severe"
+
+  - code: htn_missed_streak
+    priority: 50
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_missed
+    when:
+      source: adherence
+      key: consecutive_missed
+      op: ">="
+      value: 3
+
+  - code: htn_watch_elevated_bp_or_pulse
+    priority: 20
+    is_red_flag: false
+    level: watch
+    message_key: watch_default
+    when:
+      any:
+        - all:
+            - source: answer
+              key: systolic_bp
+              op: ">="
+              value: 140
+            - source: answer
+              key: systolic_bp
+              op: "<"
+              value: 160
+        - all:
+            - source: metric
+              key: systolic_bp
+              op: ">="
+              value: 140
+            - source: metric
+              key: systolic_bp
+              op: "<"
+              value: 160
+        - all:
+            - source: answer
+              key: diastolic_bp
+              op: ">="
+              value: 90
+            - source: answer
+              key: diastolic_bp
+              op: "<"
+              value: 100
+        - all:
+            - source: metric
+              key: diastolic_bp
+              op: ">="
+              value: 90
+            - source: metric
+              key: diastolic_bp
+              op: "<"
+              value: 100
+        - all:
+            - source: answer
+              key: pulse
+              op: ">="
+              value: 100
+            - source: answer
+              key: pulse
+              op: "<"
+              value: 120
+        - all:
+            - source: metric
+              key: pulse
+              op: ">="
+              value: 100
+            - source: metric
+              key: pulse
+              op: "<"
+              value: 120
+        - source: answer
+          key: headache_or_dizziness
+          op: "=="
+          value: "mild"
+
+red_flag_keywords:
+  - "резко поднялось давление"
+  - "сильная одышка в покое"
+  - "немеет половина лица"
+  - "потеря зрения"
+  - "давление выше 180"
+
+faq:
+  - key: bp_measurement_rules
+    title: "Как правильно измерять артериальное давление?"
+    keywords:
+      - "как измерять давление"
+      - "правила измерения ад"
+      - "тонометр"
+    answer: "Отдохните сидя 5 минут перед измерением, не пейте кофе и не курите за 30 минут до замера. Спина опирается на спинку стула, манжета на уровне сердца."
+  - key: missed_bp_pill
+    title: "Что делать при пропуске планового приёма?"
+    keywords:
+      - "пропустил приём давления"
+      - "забыл выпить от давления"
+    answer: "Следующий приём удваивать нельзя. Просто примите препарат по обычному расписанию, а если пропуски повторяются, обсудите график с лечащим врачом через /ask."
+  - key: normal_bp_continue
+    title: "Давление в норме: продолжать ли план?"
+    keywords:
+      - "нормальное давление"
+      - "давление снизилось"
+      - "продолжать лечение"
+    answer: "Хорошие показатели говорят о том, что схема работает. Любые изменения лечения согласовывайте с лечащим врачом."
+
+educational_cards:
+  - key: bp_diary_guide
+    title: "Ведение дневника давления"
+    keywords:
+      - "дневник давления"
+      - "запись показателей"
+    body: "Регулярные записи давления и пульса утром и вечером в /metrics помогают врачу видеть динамику."
+  - key: hypertension_warning_signs
+    title: "Когда обращаться за неотложной помощью"
+    keywords:
+      - "экстренные признаки давления"
+      - "когда вызывать скорую"
+    body: "При боли или сдавлении в груди, выраженной одышке, нарушении речи, слабости в руке или ноге либо резком подъёме давления немедленно звоните 103 или 112."

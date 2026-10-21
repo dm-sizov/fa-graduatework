@@ -1,0 +1,328 @@
+slug: post_op_recovery
+version: "1.0.0"
+title: "Послеоперационное восстановление (иллюстративный)"
+specialty: "surgery"
+is_illustrative: true
+disclaimer: "Иллюстративный учебный протокол исследовательского прототипа. Не является клинической рекомендацией и не заменяет очную консультацию врача."
+default_timezone: "Europe/Moscow"
+
+plan_items:
+  - key: analgesic_intake
+    kind: medication
+    title: "Приём обезболивающего по назначению"
+    instructions: "Принимайте обезболивающее по графику из листа назначений врача. Не меняйте частоту приёма самостоятельно."
+    schedule:
+      times:
+        - "09:00"
+        - "21:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+      duration_days: 14
+    window_minutes: 90
+    remind_policy:
+      repeat_count: 2
+      repeat_every_min: 20
+      max_snoozes: 2
+      snooze_minutes: 15
+    escalation_policy:
+      consecutive_misses: 3
+      rate_threshold: 0.6
+      rate_window_days: 7
+
+  - key: wound_dressing
+    kind: procedure
+    title: "Плановая перевязка области шва"
+    instructions: "Осмотрите шов и смените повязку по памятке из выписки. При кровотечении или гнойных выделениях сразу звоните 103 или 112."
+    schedule:
+      times:
+        - "10:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+      duration_days: 14
+    window_minutes: 120
+    remind_policy:
+      repeat_count: 2
+      repeat_every_min: 30
+      max_snoozes: 2
+      snooze_minutes: 20
+    escalation_policy:
+      consecutive_misses: 3
+      rate_threshold: 0.6
+      rate_window_days: 7
+
+checkins:
+  - slug: daily_post_op
+    title: "Ежедневный опрос после операции"
+    schedule:
+      times:
+        - "19:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+    questions:
+      - id: pain_0_10
+        type: scale
+        required: true
+        min: 0
+        max: 10
+        text: "Оцените уровень боли от 0 (нет боли) до 10 (нестерпимая боль):"
+      - id: body_temp
+        type: number
+        required: true
+        min: 34.0
+        max: 42.5
+        text: "Измерьте и введите температуру тела, °C (например, 36,6):"
+      - id: wound_state
+        type: choice
+        required: true
+        text: "Как выглядит шов?"
+        options:
+          - value: "clean"
+            label: "Шов сухой и чистый"
+          - value: "redness"
+            label: "Небольшое покраснение или умеренный отёк"
+          - value: "bleeding"
+            label: "Кровотечение или расхождение шва"
+          - value: "purulent"
+            label: "Гнойные выделения или выраженный отёк"
+      - id: feeling
+        type: choice
+        required: true
+        text: "Как вы оцениваете общее самочувствие сегодня?"
+        options:
+          - value: "good"
+            label: "Хорошо"
+          - value: "slightly_worse"
+            label: "Немного хуже обычного"
+          - value: "much_worse"
+            label: "Значительно хуже"
+
+metrics:
+  - key: body_temp
+    title: "Температура тела"
+    unit: "°C"
+    min_value: 34.0
+    max_value: 42.5
+    schedule:
+      times:
+        - "08:00"
+        - "20:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+  - key: pain_0_10
+    title: "Уровень боли"
+    unit: "баллы"
+    min_value: 0
+    max_value: 10
+
+triage_default_level: ok
+
+triage_rules:
+  - code: post_op_wound_emergency
+    priority: 100
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_bleeding
+    when:
+      source: answer
+      key: wound_state
+      op: "in"
+      value: ["bleeding", "purulent"]
+
+  - code: post_op_severe_pain
+    priority: 95
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_default
+    when:
+      any:
+        - source: answer
+          key: pain_0_10
+          op: ">="
+          value: 8
+        - source: metric
+          key: pain_0_10
+          op: ">="
+          value: 8
+
+  - code: post_op_high_fever
+    priority: 90
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_default
+    when:
+      any:
+        - source: answer
+          key: body_temp
+          op: ">="
+          value: 38.5
+        - source: metric
+          key: body_temp
+          op: ">="
+          value: 38.5
+
+  - code: post_op_moderate_fever
+    priority: 60
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_default
+    when:
+      any:
+        - all:
+            - source: answer
+              key: body_temp
+              op: ">="
+              value: 37.8
+            - source: answer
+              key: body_temp
+              op: "<"
+              value: 38.5
+        - all:
+            - source: metric
+              key: body_temp
+              op: ">="
+              value: 37.8
+            - source: metric
+              key: body_temp
+              op: "<"
+              value: 38.5
+        - source: answer
+          key: body_temp
+          op: "<"
+          value: 35.5
+        - source: metric
+          key: body_temp
+          op: "<"
+          value: 35.5
+
+  - code: post_op_moderate_pain_or_feeling
+    priority: 55
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_default
+    when:
+      any:
+        - all:
+            - source: answer
+              key: pain_0_10
+              op: ">="
+              value: 6
+            - source: answer
+              key: pain_0_10
+              op: "<"
+              value: 8
+        - all:
+            - source: metric
+              key: pain_0_10
+              op: ">="
+              value: 6
+            - source: metric
+              key: pain_0_10
+              op: "<"
+              value: 8
+        - source: answer
+          key: feeling
+          op: "=="
+          value: "much_worse"
+
+  - code: post_op_missed_streak
+    priority: 50
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_missed
+    when:
+      source: adherence
+      key: consecutive_missed
+      op: ">="
+      value: 3
+
+  - code: post_op_watch_symptoms
+    priority: 20
+    is_red_flag: false
+    level: watch
+    message_key: watch_default
+    when:
+      any:
+        - all:
+            - source: answer
+              key: body_temp
+              op: ">="
+              value: 37.3
+            - source: answer
+              key: body_temp
+              op: "<"
+              value: 37.8
+        - all:
+            - source: metric
+              key: body_temp
+              op: ">="
+              value: 37.3
+            - source: metric
+              key: body_temp
+              op: "<"
+              value: 37.8
+        - all:
+            - source: answer
+              key: pain_0_10
+              op: ">="
+              value: 4
+            - source: answer
+              key: pain_0_10
+              op: "<"
+              value: 6
+        - all:
+            - source: metric
+              key: pain_0_10
+              op: ">="
+              value: 4
+            - source: metric
+              key: pain_0_10
+              op: "<"
+              value: 6
+        - source: answer
+          key: wound_state
+          op: "=="
+          value: "redness"
+        - source: answer
+          key: feeling
+          op: "=="
+          value: "slightly_worse"
+
+red_flag_keywords:
+  - "кровотечение из шва"
+  - "гной из раны"
+  - "шов разошёлся"
+  - "кровь пропитала повязку"
+  - "сильный озноб"
+
+faq:
+  - key: missed_dose
+    title: "Что делать при пропуске приёма?"
+    keywords:
+      - "пропустил приём"
+      - "забыл выпить"
+      - "пропуск таблетки"
+    answer: "Не принимайте двойную порцию в следующий раз, чтобы наверстать пропуск. Вернитесь к обычному графику из выписки, а при сомнениях или частых пропусках напишите лечащему врачу через /ask."
+  - key: shower_and_dressing
+    title: "Как ухаживать за повязкой и когда можно принимать душ?"
+    keywords:
+      - "душ после операции"
+      - "мочить шов"
+      - "смена повязки"
+    answer: "Поддерживайте повязку чистой и сухой, ориентируйтесь на сроки и правила гигиены из выписки. Если повязка намокла или появились выделения, свяжитесь с врачом."
+  - key: mild_discomfort
+    title: "Умеренный дискомфорт в области шва"
+    keywords:
+      - "тянет шов"
+      - "умеренная боль"
+      - "дискомфорт после операции"
+    answer: "Лёгкий дискомфорт во время восстановления возможен, за ним важно следить. Отмечайте уровень боли в /checkin; если боль усилится или поднимется температура, обратитесь к врачу."
+
+educational_cards:
+  - key: wound_care
+    title: "Памятка по уходу за послеоперационным швом"
+    keywords:
+      - "уход за швом"
+      - "гигиена шва"
+    body: "Делайте перевязки чистыми руками по памятке из выписки и не наносите мази или растворы без назначения врача. При кровотечении, гнойных выделениях или расхождении краёв немедленно звоните 103 или 112."
+  - key: recovery_regimen
+    title: "Щадящий режим в период восстановления"
+    keywords:
+      - "нагрузки после операции"
+      - "режим восстановления"
+    body: "Соблюдайте ограничения по нагрузкам, указанные при выписке. Отмечайте температуру и самочувствие в боте: так проще отслеживать динамику вместе с врачом."

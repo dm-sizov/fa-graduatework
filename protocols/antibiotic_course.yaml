@@ -1,0 +1,257 @@
+slug: antibiotic_course
+version: "1.0.0"
+title: "Амбулаторный курс антибактериальной терапии (иллюстративный)"
+specialty: "infectious_diseases"
+is_illustrative: true
+disclaimer: "Иллюстративный учебный протокол исследовательского прототипа. Не является клинической рекомендацией и не заменяет очную консультацию врача."
+default_timezone: "Europe/Moscow"
+
+plan_items:
+  - key: antibiotic_12h
+    kind: medication
+    title: "Приём антибиотика по назначению"
+    instructions: "Принимайте антибиотик строго каждые 12 часов по назначению врача и доведите курс до конца, даже если станет лучше."
+    schedule:
+      interval_hours: 12
+      anchor_time: "08:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+      duration_days: 7
+    window_minutes: 45
+    remind_policy:
+      repeat_count: 2
+      repeat_every_min: 15
+      max_snoozes: 1
+      snooze_minutes: 10
+    escalation_policy:
+      consecutive_misses: 2
+      rate_threshold: 0.8
+      rate_window_days: 7
+
+checkins:
+  - slug: daily_abx_tolerance
+    title: "Ежедневный опрос о переносимости курса"
+    schedule:
+      times:
+        - "20:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+    questions:
+      - id: body_temp
+        type: number
+        required: true
+        min: 34.0
+        max: 42.5
+        text: "Какая сейчас температура тела, °C? Например, 36,6."
+      - id: allergy_edema_or_breathing
+        type: bool
+        required: true
+        text: "Есть ли отёк лица, губ или горла либо затруднённое дыхание?"
+      - id: skin_rash
+        type: choice
+        required: true
+        text: "Есть ли кожная сыпь или зуд?"
+        options:
+          - value: "none"
+            label: "Сыпи и зуда нет"
+          - value: "mild_local"
+            label: "Небольшое локальное покраснение или зуд"
+          - value: "widespread"
+            label: "Быстро распространяющаяся сыпь или крапивница"
+      - id: gi_tolerance
+        type: choice
+        required: true
+        text: "Как вы переносите лечение со стороны желудка и кишечника?"
+        options:
+          - value: "good"
+            label: "Переношу хорошо"
+          - value: "mild_nausea"
+            label: "Лёгкая тошнота или дискомфорт в животе"
+          - value: "severe_diarrhea"
+            label: "Частая диарея или выраженная рвота"
+
+metrics:
+  - key: body_temp
+    title: "Температура тела"
+    unit: "°C"
+    min_value: 34.0
+    max_value: 42.5
+    schedule:
+      times:
+        - "08:00"
+        - "20:00"
+      days_of_week: [1, 2, 3, 4, 5, 6, 7]
+
+triage_default_level: ok
+
+triage_rules:
+  - code: abx_anaphylaxis_edema
+    priority: 100
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_allergy
+    when:
+      source: answer
+      key: allergy_edema_or_breathing
+      op: "=="
+      value: true
+
+  - code: abx_widespread_rash
+    priority: 95
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_allergy
+    when:
+      source: answer
+      key: skin_rash
+      op: "=="
+      value: "widespread"
+
+  - code: abx_high_fever
+    priority: 90
+    is_red_flag: true
+    level: urgent
+    message_key: urgent_default
+    when:
+      any:
+        - source: answer
+          key: body_temp
+          op: ">="
+          value: 39.0
+        - source: metric
+          key: body_temp
+          op: ">="
+          value: 39.0
+
+  - code: abx_severe_gi_or_mild_rash
+    priority: 65
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_default
+    when:
+      any:
+        - source: answer
+          key: gi_tolerance
+          op: "=="
+          value: "severe_diarrhea"
+        - source: answer
+          key: skin_rash
+          op: "=="
+          value: "mild_local"
+
+  - code: abx_moderate_fever
+    priority: 60
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_default
+    when:
+      any:
+        - all:
+            - source: answer
+              key: body_temp
+              op: ">="
+              value: 38.0
+            - source: answer
+              key: body_temp
+              op: "<"
+              value: 39.0
+        - all:
+            - source: metric
+              key: body_temp
+              op: ">="
+              value: 38.0
+            - source: metric
+              key: body_temp
+              op: "<"
+              value: 39.0
+        - source: answer
+          key: body_temp
+          op: "<"
+          value: 35.5
+        - source: metric
+          key: body_temp
+          op: "<"
+          value: 35.5
+
+  - code: abx_missed_streak
+    priority: 50
+    is_red_flag: false
+    level: contact_doctor
+    message_key: contact_missed
+    when:
+      source: adherence
+      key: consecutive_missed
+      op: ">="
+      value: 2
+
+  - code: abx_watch_mild_symptoms
+    priority: 20
+    is_red_flag: false
+    level: watch
+    message_key: watch_default
+    when:
+      any:
+        - all:
+            - source: answer
+              key: body_temp
+              op: ">="
+              value: 37.5
+            - source: answer
+              key: body_temp
+              op: "<"
+              value: 38.0
+        - all:
+            - source: metric
+              key: body_temp
+              op: ">="
+              value: 37.5
+            - source: metric
+              key: body_temp
+              op: "<"
+              value: 38.0
+        - source: answer
+          key: gi_tolerance
+          op: "=="
+          value: "mild_nausea"
+
+red_flag_keywords:
+  - "крапивница по всему телу"
+  - "опухли губы"
+  - "затруднённое глотание"
+  - "сыпь быстро распространяется"
+  - "отёк век"
+
+faq:
+  - key: missed_dose_interval
+    title: "Что делать при пропуске 12-часового приёма?"
+    keywords:
+      - "пропустил антибиотик"
+      - "пропуск интервала"
+      - "забыл принять курс"
+    answer: "Пропущенный приём нельзя компенсировать двойной дозой. Напишите лечащему врачу через /ask, чтобы уточнить, как вернуться к 12-часовому интервалу."
+  - key: take_with_food
+    title: "Принимать до еды или после еды?"
+    keywords:
+      - "приём с едой"
+      - "до еды или после"
+      - "совместимость с пищей"
+    answer: "Зависит от конкретного препарата: уточните это в листе назначений врача. Запивайте обычной водой; если останутся вопросы, напишите врачу через /ask."
+  - key: finish_course
+    title: "Стало лучше: нужно ли завершать курс?"
+    keywords:
+      - "стало лучше"
+      - "завершить курс"
+      - "прекратить курс"
+    answer: "Улучшение самочувствия не означает, что курс можно прерывать самостоятельно. Любое изменение длительности курса определяет только лечащий врач."
+
+educational_cards:
+  - key: interval_discipline
+    title: "Зачем соблюдать интервал приёма"
+    keywords:
+      - "интервал приёма"
+      - "расписание антибиотика"
+    body: "Ровные интервалы помогают антибиотику работать стабильно. Отмечайте каждый приём по напоминаниям, чтобы не сбиться с графика."
+  - key: allergy_warning
+    title: "Признаки срочной аллергической реакции"
+    keywords:
+      - "признаки аллергии"
+      - "аллергическая реакция"
+    body: "При появлении отёка лица, губ или горла, затруднённого дыхания либо быстро распространяющейся сыпи немедленно вызывайте скорую помощь (103 или 112)."
