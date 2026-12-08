@@ -1,0 +1,4953 @@
+{
+  "components": {
+    "schemas": {
+      "AdherenceSummaryResponse": {
+        "properties": {
+          "adherence_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adherence Rate"
+          },
+          "missed": {
+            "title": "Missed",
+            "type": "integer"
+          },
+          "period_days": {
+            "title": "Period Days",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "taken": {
+            "title": "Taken",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "period_days",
+          "taken",
+          "skipped",
+          "missed"
+        ],
+        "title": "AdherenceSummaryResponse",
+        "type": "object"
+      },
+      "AllCondition-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "all": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ConditionLeaf"
+                },
+                {
+                  "$ref": "#/components/schemas/AllCondition-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/AnyCondition-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/NotCondition-Input"
+                }
+              ]
+            },
+            "title": "All",
+            "type": "array"
+          }
+        },
+        "required": [
+          "all"
+        ],
+        "title": "AllCondition",
+        "type": "object"
+      },
+      "AllCondition-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "all": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ConditionLeaf"
+                },
+                {
+                  "$ref": "#/components/schemas/AllCondition-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/AnyCondition-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/NotCondition-Output"
+                }
+              ]
+            },
+            "title": "All",
+            "type": "array"
+          }
+        },
+        "required": [
+          "all"
+        ],
+        "title": "AllCondition",
+        "type": "object"
+      },
+      "AnyCondition-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "any": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ConditionLeaf"
+                },
+                {
+                  "$ref": "#/components/schemas/AllCondition-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/AnyCondition-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/NotCondition-Input"
+                }
+              ]
+            },
+            "title": "Any",
+            "type": "array"
+          }
+        },
+        "required": [
+          "any"
+        ],
+        "title": "AnyCondition",
+        "type": "object"
+      },
+      "AnyCondition-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "any": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ConditionLeaf"
+                },
+                {
+                  "$ref": "#/components/schemas/AllCondition-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/AnyCondition-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/NotCondition-Output"
+                }
+              ]
+            },
+            "title": "Any",
+            "type": "array"
+          }
+        },
+        "required": [
+          "any"
+        ],
+        "title": "AnyCondition",
+        "type": "object"
+      },
+      "CheckinAnswerItemResponse": {
+        "properties": {
+          "answer_label": {
+            "title": "Answer Label",
+            "type": "string"
+          },
+          "question_id": {
+            "title": "Question Id",
+            "type": "string"
+          },
+          "question_text": {
+            "title": "Question Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id",
+          "question_text",
+          "answer_label"
+        ],
+        "title": "CheckinAnswerItemResponse",
+        "type": "object"
+      },
+      "CheckinBriefResponse": {
+        "properties": {
+          "answer_count": {
+            "title": "Answer Count",
+            "type": "integer"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/CheckinAnswerItemResponse"
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "checkin_def_id": {
+            "format": "uuid",
+            "title": "Checkin Def Id",
+            "type": "string"
+          },
+          "checkin_title": {
+            "default": "",
+            "title": "Checkin Title",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "checkin_def_id",
+          "submitted_at",
+          "answer_count"
+        ],
+        "title": "CheckinBriefResponse",
+        "type": "object"
+      },
+      "CheckinDefResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "schedule": {
+            "additionalProperties": true,
+            "title": "Schedule",
+            "type": "object"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "schedule",
+          "questions"
+        ],
+        "title": "CheckinDefResponse",
+        "type": "object"
+      },
+      "CheckinDefSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionSpec"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/ScheduleSpec"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "schedule",
+          "questions"
+        ],
+        "title": "CheckinDefSpec",
+        "type": "object"
+      },
+      "CloseConsultationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "closing_note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closing Note"
+          },
+          "outcome": {
+            "enum": [
+              "remote_resolved",
+              "plan_changed",
+              "visit_required"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "title": "CloseConsultationRequest",
+        "type": "object"
+      },
+      "CloseConsultationResponse": {
+        "properties": {
+          "consultation": {
+            "$ref": "#/components/schemas/ConsultationSummary"
+          }
+        },
+        "required": [
+          "consultation"
+        ],
+        "title": "CloseConsultationResponse",
+        "type": "object"
+      },
+      "ConditionLeaf": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "op": {
+            "$ref": "#/components/schemas/ConditionOperator"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ConditionSource"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "source",
+          "key",
+          "op",
+          "value"
+        ],
+        "title": "ConditionLeaf",
+        "type": "object"
+      },
+      "ConditionOperator": {
+        "enum": [
+          "==",
+          "!=",
+          "<",
+          "<=",
+          ">",
+          ">=",
+          "in"
+        ],
+        "title": "ConditionOperator",
+        "type": "string"
+      },
+      "ConditionSource": {
+        "enum": [
+          "answer",
+          "metric",
+          "adherence",
+          "flag"
+        ],
+        "title": "ConditionSource",
+        "type": "string"
+      },
+      "ConsultationAttachmentMeta": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "mime_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "title": "Mime Type",
+            "type": "string"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "mime_type",
+          "size_bytes",
+          "created_at"
+        ],
+        "title": "ConsultationAttachmentMeta",
+        "type": "object"
+      },
+      "ConsultationDetailResponse": {
+        "properties": {
+          "consultation": {
+            "$ref": "#/components/schemas/ConsultationSummary"
+          },
+          "latest_draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LlmArtifactResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ConsultationMessageResponse"
+            },
+            "title": "Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "consultation",
+          "messages"
+        ],
+        "title": "ConsultationDetailResponse",
+        "type": "object"
+      },
+      "ConsultationListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConsultationSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ConsultationListResponse",
+        "type": "object"
+      },
+      "ConsultationMessageResponse": {
+        "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/ConsultationAttachmentMeta"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "author": {
+            "enum": [
+              "patient",
+              "doctor",
+              "system"
+            ],
+            "title": "Author",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "consultation_id": {
+            "format": "uuid",
+            "title": "Consultation Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "consultation_id",
+          "author",
+          "body",
+          "created_at"
+        ],
+        "title": "ConsultationMessageResponse",
+        "type": "object"
+      },
+      "ConsultationSummary": {
+        "properties": {
+          "closed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "first_response_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Response At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "remote_resolved",
+                  "plan_changed",
+                  "visit_required"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "patient_display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Display Name"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "sla_deadline_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sla Deadline At"
+          },
+          "source": {
+            "enum": [
+              "triage",
+              "button",
+              "faq_fallback",
+              "dose_question"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "in_progress",
+              "answered",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "triage_session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Triage Session Id"
+          }
+        },
+        "required": [
+          "id",
+          "patient_id",
+          "status",
+          "source",
+          "created_at"
+        ],
+        "title": "ConsultationSummary",
+        "type": "object"
+      },
+      "CreateConsultationMessageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "CreateConsultationMessageRequest",
+        "type": "object"
+      },
+      "CreateConsultationMessageResponse": {
+        "properties": {
+          "message": {
+            "$ref": "#/components/schemas/ConsultationMessageResponse"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "CreateConsultationMessageResponse",
+        "type": "object"
+      },
+      "CreateConsultationResponse": {
+        "properties": {
+          "consultation": {
+            "$ref": "#/components/schemas/ConsultationSummary"
+          }
+        },
+        "required": [
+          "consultation"
+        ],
+        "title": "CreateConsultationResponse",
+        "type": "object"
+      },
+      "CreateDoctorConsultationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "escalation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escalation Id"
+          }
+        },
+        "title": "CreateDoctorConsultationRequest",
+        "type": "object"
+      },
+      "CreatePatientRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "display_name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Display Name",
+            "type": "string"
+          },
+          "quiet_hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuietHoursSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id"
+          },
+          "timezone": {
+            "default": "Europe/Moscow",
+            "maxLength": 64,
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "display_name"
+        ],
+        "title": "CreatePatientRequest",
+        "type": "object"
+      },
+      "CreatePatientResponse": {
+        "properties": {
+          "invite_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invite Url"
+          },
+          "patient": {
+            "$ref": "#/components/schemas/PatientSummary"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanSummaryResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "patient"
+        ],
+        "title": "CreatePatientResponse",
+        "type": "object"
+      },
+      "CreatePlanVersionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "change_note": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Change Note",
+            "type": "string"
+          },
+          "checkins": {
+            "items": {
+              "$ref": "#/components/schemas/CheckinDefSpec"
+            },
+            "title": "Checkins",
+            "type": "array"
+          },
+          "educational_cards": {
+            "items": {
+              "$ref": "#/components/schemas/EducationalCardSpec"
+            },
+            "title": "Educational Cards",
+            "type": "array"
+          },
+          "faq": {
+            "items": {
+              "$ref": "#/components/schemas/FaqItemSpec"
+            },
+            "title": "Faq",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanItemSpec"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricDefSpec"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "red_flag_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Red Flag Keywords",
+            "type": "array"
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id"
+          },
+          "triage_default_level": {
+            "$ref": "#/components/schemas/TriageLevel",
+            "default": "ok"
+          },
+          "triage_rules": {
+            "items": {
+              "$ref": "#/components/schemas/TriageRuleSpec-Input"
+            },
+            "title": "Triage Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "CreatePlanVersionRequest",
+        "type": "object"
+      },
+      "CreatePlanVersionResponse": {
+        "properties": {
+          "cancelled_occurrences": {
+            "title": "Cancelled Occurrences",
+            "type": "integer"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_version_id": {
+            "format": "uuid",
+            "title": "Plan Version Id",
+            "type": "string"
+          },
+          "version_number": {
+            "title": "Version Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "plan_id",
+          "plan_version_id",
+          "version_number",
+          "cancelled_occurrences"
+        ],
+        "title": "CreatePlanVersionResponse",
+        "type": "object"
+      },
+      "DailyAdherencePointResponse": {
+        "properties": {
+          "adherence_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adherence Rate"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "missed": {
+            "title": "Missed",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "taken": {
+            "title": "Taken",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "taken",
+          "skipped",
+          "missed"
+        ],
+        "title": "DailyAdherencePointResponse",
+        "type": "object"
+      },
+      "DoctorResponse": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "llm_enabled": {
+            "title": "Llm Enabled",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "telegram_bound": {
+            "title": "Telegram Bound",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "telegram_bound",
+          "llm_enabled"
+        ],
+        "title": "DoctorResponse",
+        "type": "object"
+      },
+      "DoctorSettingsResponse": {
+        "properties": {
+          "doctor": {
+            "$ref": "#/components/schemas/DoctorResponse"
+          }
+        },
+        "required": [
+          "doctor"
+        ],
+        "title": "DoctorSettingsResponse",
+        "type": "object"
+      },
+      "DoctorSettingsUpdateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "llm_enabled": {
+            "title": "Llm Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "llm_enabled"
+        ],
+        "title": "DoctorSettingsUpdateRequest",
+        "type": "object"
+      },
+      "DoseLogEntryResponse": {
+        "properties": {
+          "closed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "plan_item_title": {
+            "title": "Plan Item Title",
+            "type": "string"
+          },
+          "skip_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skip Reason"
+          },
+          "snooze_count": {
+            "default": 0,
+            "title": "Snooze Count",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "scheduled",
+              "sent",
+              "taken",
+              "skipped",
+              "snoozed",
+              "missed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "plan_item_title",
+          "due_at",
+          "status"
+        ],
+        "title": "DoseLogEntryResponse",
+        "type": "object"
+      },
+      "EducationalCardSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "keywords": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "body"
+        ],
+        "title": "EducationalCardSpec",
+        "type": "object"
+      },
+      "EscalationActionResponse": {
+        "properties": {
+          "escalation": {
+            "$ref": "#/components/schemas/EscalationDetail"
+          }
+        },
+        "required": [
+          "escalation"
+        ],
+        "title": "EscalationActionResponse",
+        "type": "object"
+      },
+      "EscalationDetail": {
+        "properties": {
+          "acked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acked At"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "context": {
+            "additionalProperties": true,
+            "title": "Context",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/TriageLevel"
+          },
+          "linked_consultation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked Consultation Id"
+          },
+          "patient_display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Display Name"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "miss_streak",
+              "low_rate",
+              "red_flag",
+              "unreachable",
+              "sla",
+              "delivery_dead"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "ack",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "patient_id",
+          "reason",
+          "level",
+          "context",
+          "status",
+          "created_at"
+        ],
+        "title": "EscalationDetail",
+        "type": "object"
+      },
+      "EscalationListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EscalationDetail"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EscalationListResponse",
+        "type": "object"
+      },
+      "EscalationPolicySpec": {
+        "additionalProperties": false,
+        "properties": {
+          "consecutive_misses": {
+            "title": "Consecutive Misses",
+            "type": "integer"
+          },
+          "rate_threshold": {
+            "title": "Rate Threshold",
+            "type": "number"
+          },
+          "rate_window_days": {
+            "title": "Rate Window Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "consecutive_misses",
+          "rate_threshold",
+          "rate_window_days"
+        ],
+        "title": "EscalationPolicySpec",
+        "type": "object"
+      },
+      "FaqItemSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "keywords",
+          "answer"
+        ],
+        "title": "FaqItemSpec",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthLiveResponse": {
+        "properties": {
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "HealthLiveResponse",
+        "type": "object"
+      },
+      "HealthReadyResponse": {
+        "properties": {
+          "db": {
+            "title": "Db",
+            "type": "boolean"
+          },
+          "redis": {
+            "title": "Redis",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "db",
+          "redis"
+        ],
+        "title": "HealthReadyResponse",
+        "type": "object"
+      },
+      "InviteResponse": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "invite_url": {
+            "title": "Invite Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "invite_url",
+          "expires_at"
+        ],
+        "title": "InviteResponse",
+        "type": "object"
+      },
+      "LlmArtifactQueuedResponse": {
+        "properties": {
+          "artifact_id": {
+            "format": "uuid",
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "pending",
+            "default": "pending",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id"
+        ],
+        "title": "LlmArtifactQueuedResponse",
+        "type": "object"
+      },
+      "LlmArtifactResponse": {
+        "properties": {
+          "content": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "L3_draft",
+              "L4_summary"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "ready",
+              "failed",
+              "blocked_by_gate",
+              "validator_fallback"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "validator_passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validator Passed"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "status",
+          "prompt_version",
+          "provider",
+          "created_at"
+        ],
+        "title": "LlmArtifactResponse",
+        "type": "object"
+      },
+      "LoginRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "type": "object"
+      },
+      "LoginResponse": {
+        "properties": {
+          "csrf_token": {
+            "title": "Csrf Token",
+            "type": "string"
+          },
+          "doctor": {
+            "$ref": "#/components/schemas/DoctorResponse"
+          }
+        },
+        "required": [
+          "doctor",
+          "csrf_token"
+        ],
+        "title": "LoginResponse",
+        "type": "object"
+      },
+      "MeResponse": {
+        "properties": {
+          "csrf_token": {
+            "title": "Csrf Token",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "global_llm_enabled": {
+            "title": "Global Llm Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "llm_enabled": {
+            "title": "Llm Enabled",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "telegram_bound": {
+            "title": "Telegram Bound",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "telegram_bound",
+          "llm_enabled",
+          "global_llm_enabled",
+          "csrf_token"
+        ],
+        "title": "MeResponse",
+        "type": "object"
+      },
+      "MetricDefResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "max_value": {
+            "title": "Max Value",
+            "type": "number"
+          },
+          "min_value": {
+            "title": "Min Value",
+            "type": "number"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "title",
+          "unit",
+          "min_value",
+          "max_value"
+        ],
+        "title": "MetricDefResponse",
+        "type": "object"
+      },
+      "MetricDefSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "max_value": {
+            "title": "Max Value",
+            "type": "number"
+          },
+          "min_value": {
+            "title": "Min Value",
+            "type": "number"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleSpec"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "unit",
+          "min_value",
+          "max_value"
+        ],
+        "title": "MetricDefSpec",
+        "type": "object"
+      },
+      "MetricEntryResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "metric_def_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Def Id"
+          },
+          "metric_key": {
+            "title": "Metric Key",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "telegram",
+              "checkin",
+              "simulator"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "metric_key",
+          "value",
+          "measured_at",
+          "source"
+        ],
+        "title": "MetricEntryResponse",
+        "type": "object"
+      },
+      "MetricsOverviewResponse": {
+        "properties": {
+          "adherence_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adherence Rate"
+          },
+          "avg_first_response_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg First Response Min"
+          },
+          "daily_series": {
+            "items": {
+              "$ref": "#/components/schemas/DailyAdherencePointResponse"
+            },
+            "title": "Daily Series",
+            "type": "array"
+          },
+          "delivery_within_60s_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery Within 60S Rate"
+          },
+          "escalations_by_reason": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Escalations By Reason",
+            "type": "object"
+          },
+          "on_time_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Time Rate"
+          },
+          "open_consultations": {
+            "default": 0,
+            "title": "Open Consultations",
+            "type": "integer"
+          },
+          "open_escalations": {
+            "default": 0,
+            "title": "Open Escalations",
+            "type": "integer"
+          },
+          "remote_resolution_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remote Resolution Rate"
+          }
+        },
+        "title": "MetricsOverviewResponse",
+        "type": "object"
+      },
+      "NotCondition-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "not": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConditionLeaf"
+              },
+              {
+                "$ref": "#/components/schemas/AllCondition-Input"
+              },
+              {
+                "$ref": "#/components/schemas/AnyCondition-Input"
+              },
+              {
+                "$ref": "#/components/schemas/NotCondition-Input"
+              }
+            ],
+            "title": "Not"
+          }
+        },
+        "required": [
+          "not"
+        ],
+        "title": "NotCondition",
+        "type": "object"
+      },
+      "NotCondition-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "not": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConditionLeaf"
+              },
+              {
+                "$ref": "#/components/schemas/AllCondition-Output"
+              },
+              {
+                "$ref": "#/components/schemas/AnyCondition-Output"
+              },
+              {
+                "$ref": "#/components/schemas/NotCondition-Output"
+              }
+            ],
+            "title": "Not"
+          }
+        },
+        "required": [
+          "not"
+        ],
+        "title": "NotCondition",
+        "type": "object"
+      },
+      "PatientDetailResponse": {
+        "properties": {
+          "active_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanSummaryResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "adherence_summary": {
+            "$ref": "#/components/schemas/AdherenceSummaryResponse"
+          },
+          "dose_log": {
+            "items": {
+              "$ref": "#/components/schemas/DoseLogEntryResponse"
+            },
+            "title": "Dose Log",
+            "type": "array"
+          },
+          "open_escalations": {
+            "items": {
+              "$ref": "#/components/schemas/EscalationDetail"
+            },
+            "title": "Open Escalations",
+            "type": "array"
+          },
+          "patient": {
+            "$ref": "#/components/schemas/PatientSummary"
+          },
+          "recent_checkins": {
+            "items": {
+              "$ref": "#/components/schemas/CheckinBriefResponse"
+            },
+            "title": "Recent Checkins",
+            "type": "array"
+          },
+          "recent_metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricEntryResponse"
+            },
+            "title": "Recent Metrics",
+            "type": "array"
+          },
+          "recent_triage": {
+            "items": {
+              "$ref": "#/components/schemas/TriageSessionDetail"
+            },
+            "title": "Recent Triage",
+            "type": "array"
+          }
+        },
+        "required": [
+          "patient",
+          "adherence_summary",
+          "recent_checkins",
+          "recent_metrics",
+          "recent_triage",
+          "open_escalations"
+        ],
+        "title": "PatientDetailResponse",
+        "type": "object"
+      },
+      "PatientListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PatientSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PatientListResponse",
+        "type": "object"
+      },
+      "PatientMetricsResponse": {
+        "properties": {
+          "definitions": {
+            "items": {
+              "$ref": "#/components/schemas/MetricDefResponse"
+            },
+            "title": "Definitions",
+            "type": "array"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/MetricEntryResponse"
+            },
+            "title": "Entries",
+            "type": "array"
+          }
+        },
+        "required": [
+          "definitions",
+          "entries"
+        ],
+        "title": "PatientMetricsResponse",
+        "type": "object"
+      },
+      "PatientSummary": {
+        "properties": {
+          "adherence_7d": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adherence 7D"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "open_consultations": {
+            "default": 0,
+            "title": "Open Consultations",
+            "type": "integer"
+          },
+          "open_escalations": {
+            "default": 0,
+            "title": "Open Escalations",
+            "type": "integer"
+          },
+          "pseudo_id": {
+            "format": "uuid",
+            "title": "Pseudo Id",
+            "type": "string"
+          },
+          "quiet_hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuietHoursSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "show_medication_names": {
+            "title": "Show Medication Names",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "invited",
+              "active",
+              "paused",
+              "unreachable",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "telegram_connected": {
+            "default": false,
+            "title": "Telegram Connected",
+            "type": "boolean"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "pseudo_id",
+          "display_name",
+          "timezone",
+          "status",
+          "show_medication_names",
+          "created_at"
+        ],
+        "title": "PatientSummary",
+        "type": "object"
+      },
+      "PlanCompleteResponse": {
+        "properties": {
+          "cancelled_occurrences": {
+            "title": "Cancelled Occurrences",
+            "type": "integer"
+          },
+          "status": {
+            "const": "completed",
+            "default": "completed",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cancelled_occurrences"
+        ],
+        "title": "PlanCompleteResponse",
+        "type": "object"
+      },
+      "PlanItemKind": {
+        "enum": [
+          "medication",
+          "procedure",
+          "measurement",
+          "activity"
+        ],
+        "title": "PlanItemKind",
+        "type": "string"
+      },
+      "PlanItemResponse": {
+        "properties": {
+          "escalation_policy": {
+            "additionalProperties": true,
+            "title": "Escalation Policy",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "instructions": {
+            "title": "Instructions",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PlanItemKind"
+          },
+          "remind_policy": {
+            "additionalProperties": true,
+            "title": "Remind Policy",
+            "type": "object"
+          },
+          "schedule": {
+            "additionalProperties": true,
+            "title": "Schedule",
+            "type": "object"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "window_minutes": {
+            "title": "Window Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "instructions",
+          "schedule",
+          "window_minutes",
+          "remind_policy",
+          "escalation_policy"
+        ],
+        "title": "PlanItemResponse",
+        "type": "object"
+      },
+      "PlanItemSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "escalation_policy": {
+            "$ref": "#/components/schemas/EscalationPolicySpec"
+          },
+          "instructions": {
+            "title": "Instructions",
+            "type": "string"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PlanItemKind"
+          },
+          "remind_policy": {
+            "$ref": "#/components/schemas/RemindPolicySpec"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/ScheduleSpec"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "window_minutes": {
+            "title": "Window Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "instructions",
+          "schedule",
+          "window_minutes",
+          "remind_policy",
+          "escalation_policy"
+        ],
+        "title": "PlanItemSpec",
+        "type": "object"
+      },
+      "PlanPauseRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "paused": {
+            "title": "Paused",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "paused"
+        ],
+        "title": "PlanPauseRequest",
+        "type": "object"
+      },
+      "PlanPauseResponse": {
+        "properties": {
+          "status": {
+            "enum": [
+              "active",
+              "paused"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "PlanPauseResponse",
+        "type": "object"
+      },
+      "PlanSummaryResponse": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current_version_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Version Id"
+          },
+          "current_version_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Version Number"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "paused",
+              "completed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "PlanSummaryResponse",
+        "type": "object"
+      },
+      "PlanVersionDetail": {
+        "properties": {
+          "author_doctor_id": {
+            "format": "uuid",
+            "title": "Author Doctor Id",
+            "type": "string"
+          },
+          "change_note": {
+            "title": "Change Note",
+            "type": "string"
+          },
+          "checkins": {
+            "items": {
+              "$ref": "#/components/schemas/CheckinDefResponse"
+            },
+            "title": "Checkins",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "educational_cards": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Educational Cards",
+            "type": "array"
+          },
+          "faq": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Faq",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanItemResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricDefResponse"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "red_flag_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Red Flag Keywords",
+            "type": "array"
+          },
+          "triage_default_level": {
+            "$ref": "#/components/schemas/TriageLevel"
+          },
+          "triage_rules": {
+            "items": {
+              "$ref": "#/components/schemas/TriageRuleResponse"
+            },
+            "title": "Triage Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "plan_id",
+          "number",
+          "author_doctor_id",
+          "change_note",
+          "triage_default_level",
+          "items",
+          "checkins",
+          "metrics",
+          "triage_rules",
+          "faq",
+          "educational_cards",
+          "red_flag_keywords",
+          "created_at"
+        ],
+        "title": "PlanVersionDetail",
+        "type": "object"
+      },
+      "PlanVersionListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanVersionDetail"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PlanVersionListResponse",
+        "type": "object"
+      },
+      "ProtocolSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "checkins": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CheckinDefSpec"
+            },
+            "title": "Checkins",
+            "type": "array"
+          },
+          "default_timezone": {
+            "default": "Europe/Moscow",
+            "title": "Default Timezone",
+            "type": "string"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "educational_cards": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EducationalCardSpec"
+            },
+            "title": "Educational Cards",
+            "type": "array"
+          },
+          "faq": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FaqItemSpec"
+            },
+            "title": "Faq",
+            "type": "array"
+          },
+          "is_illustrative": {
+            "title": "Is Illustrative",
+            "type": "boolean"
+          },
+          "metrics": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/MetricDefSpec"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "plan_items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanItemSpec"
+            },
+            "title": "Plan Items",
+            "type": "array"
+          },
+          "red_flag_keywords": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Red Flag Keywords",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "specialty": {
+            "title": "Specialty",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "triage_default_level": {
+            "$ref": "#/components/schemas/TriageLevel",
+            "default": "ok"
+          },
+          "triage_rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TriageRuleSpec-Output"
+            },
+            "title": "Triage Rules",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "version",
+          "title",
+          "specialty",
+          "is_illustrative",
+          "disclaimer",
+          "plan_items"
+        ],
+        "title": "ProtocolSpec",
+        "type": "object"
+      },
+      "ProtocolTemplateDetail": {
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/ProtocolSpec"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_illustrative": {
+            "title": "Is Illustrative",
+            "type": "boolean"
+          },
+          "is_system": {
+            "title": "Is System",
+            "type": "boolean"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "specialty": {
+            "title": "Specialty",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "specialty",
+          "version",
+          "is_system",
+          "is_illustrative",
+          "created_at",
+          "body"
+        ],
+        "title": "ProtocolTemplateDetail",
+        "type": "object"
+      },
+      "ProtocolTemplateListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProtocolTemplateSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ProtocolTemplateListResponse",
+        "type": "object"
+      },
+      "ProtocolTemplateSummary": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_illustrative": {
+            "title": "Is Illustrative",
+            "type": "boolean"
+          },
+          "is_system": {
+            "title": "Is System",
+            "type": "boolean"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "specialty": {
+            "title": "Specialty",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "specialty",
+          "version",
+          "is_system",
+          "is_illustrative",
+          "created_at"
+        ],
+        "title": "ProtocolTemplateSummary",
+        "type": "object"
+      },
+      "QuestionOptionSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "QuestionOptionSpec",
+        "type": "object"
+      },
+      "QuestionSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max"
+          },
+          "min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min"
+          },
+          "options": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/QuestionOptionSpec"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Options"
+          },
+          "required": {
+            "default": true,
+            "title": "Required",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/QuestionType"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "text"
+        ],
+        "title": "QuestionSpec",
+        "type": "object"
+      },
+      "QuestionType": {
+        "enum": [
+          "scale",
+          "bool",
+          "number",
+          "choice",
+          "text"
+        ],
+        "title": "QuestionType",
+        "type": "string"
+      },
+      "QuietHoursSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "QuietHoursSchema",
+        "type": "object"
+      },
+      "RemindPolicySpec": {
+        "additionalProperties": false,
+        "properties": {
+          "max_snoozes": {
+            "title": "Max Snoozes",
+            "type": "integer"
+          },
+          "repeat_count": {
+            "title": "Repeat Count",
+            "type": "integer"
+          },
+          "repeat_every_min": {
+            "title": "Repeat Every Min",
+            "type": "integer"
+          },
+          "snooze_minutes": {
+            "title": "Snooze Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repeat_count",
+          "repeat_every_min",
+          "max_snoozes",
+          "snooze_minutes"
+        ],
+        "title": "RemindPolicySpec",
+        "type": "object"
+      },
+      "ScheduleSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anchor Time"
+          },
+          "days_of_week": {
+            "default": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Days Of Week",
+            "type": "array"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
+          },
+          "end_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End On"
+          },
+          "interval_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interval Hours"
+          },
+          "start_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start On"
+          },
+          "times": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Times",
+            "type": "array"
+          }
+        },
+        "title": "ScheduleSpec",
+        "type": "object"
+      },
+      "TelegramBindTokenResponse": {
+        "properties": {
+          "bind_url": {
+            "title": "Bind Url",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bind_url",
+          "expires_at"
+        ],
+        "title": "TelegramBindTokenResponse",
+        "type": "object"
+      },
+      "TriageLevel": {
+        "enum": [
+          "ok",
+          "watch",
+          "contact_doctor",
+          "urgent"
+        ],
+        "title": "TriageLevel",
+        "type": "string"
+      },
+      "TriageListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TriageSessionDetail"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "TriageListResponse",
+        "type": "object"
+      },
+      "TriageRuleResponse": {
+        "properties": {
+          "condition": {
+            "additionalProperties": true,
+            "title": "Condition",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_red_flag": {
+            "title": "Is Red Flag",
+            "type": "boolean"
+          },
+          "level": {
+            "$ref": "#/components/schemas/TriageLevel"
+          },
+          "message_key": {
+            "title": "Message Key",
+            "type": "string"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "integer"
+          },
+          "rule_code": {
+            "title": "Rule Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule_code",
+          "priority",
+          "condition",
+          "level",
+          "message_key",
+          "is_red_flag"
+        ],
+        "title": "TriageRuleResponse",
+        "type": "object"
+      },
+      "TriageRuleSpec-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "is_red_flag": {
+            "default": false,
+            "title": "Is Red Flag",
+            "type": "boolean"
+          },
+          "level": {
+            "$ref": "#/components/schemas/TriageLevel"
+          },
+          "message_key": {
+            "title": "Message Key",
+            "type": "string"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "integer"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConditionLeaf"
+              },
+              {
+                "$ref": "#/components/schemas/AllCondition-Input"
+              },
+              {
+                "$ref": "#/components/schemas/AnyCondition-Input"
+              },
+              {
+                "$ref": "#/components/schemas/NotCondition-Input"
+              }
+            ],
+            "title": "When"
+          }
+        },
+        "required": [
+          "code",
+          "priority",
+          "level",
+          "message_key",
+          "when"
+        ],
+        "title": "TriageRuleSpec",
+        "type": "object"
+      },
+      "TriageRuleSpec-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "is_red_flag": {
+            "default": false,
+            "title": "Is Red Flag",
+            "type": "boolean"
+          },
+          "level": {
+            "$ref": "#/components/schemas/TriageLevel"
+          },
+          "message_key": {
+            "title": "Message Key",
+            "type": "string"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "integer"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConditionLeaf"
+              },
+              {
+                "$ref": "#/components/schemas/AllCondition-Output"
+              },
+              {
+                "$ref": "#/components/schemas/AnyCondition-Output"
+              },
+              {
+                "$ref": "#/components/schemas/NotCondition-Output"
+              }
+            ],
+            "title": "When"
+          }
+        },
+        "required": [
+          "code",
+          "priority",
+          "level",
+          "message_key",
+          "when"
+        ],
+        "title": "TriageRuleSpec",
+        "type": "object"
+      },
+      "TriageSessionDetail": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "inputs": {
+            "additionalProperties": true,
+            "title": "Inputs",
+            "type": "object"
+          },
+          "level": {
+            "$ref": "#/components/schemas/TriageLevel"
+          },
+          "message_key": {
+            "title": "Message Key",
+            "type": "string"
+          },
+          "patient_id": {
+            "format": "uuid",
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "plan_version_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Version Id"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "rule_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rule Ids",
+            "type": "array"
+          },
+          "trigger": {
+            "enum": [
+              "checkin",
+              "button",
+              "metric",
+              "free_text"
+            ],
+            "title": "Trigger",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "patient_id",
+          "trigger",
+          "inputs",
+          "level",
+          "rule_ids",
+          "reason",
+          "message_key",
+          "created_at"
+        ],
+        "title": "TriageSessionDetail",
+        "type": "object"
+      },
+      "UpdatePatientRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "quiet_hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuietHoursSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timezone"
+          }
+        },
+        "title": "UpdatePatientRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Adherence Prototype API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "description": "Аутентифицирует врача и выставляет HttpOnly-cookie сессии.",
+        "operationId": "login_doctor_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Login Doctor",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "description": "Отзывает текущую сессию врача и удаляет cookie.",
+        "operationId": "logout_doctor_api_v1_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Logout Doctor",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "description": "Возвращает профиль текущего врача, флаги ИИ и CSRF-токен.",
+        "operationId": "get_me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Me",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/consultations": {
+      "get": {
+        "description": "Возвращает страницу обращений пациентов в очереди врача.",
+        "operationId": "get_consultations_api_v1_consultations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "queued",
+                    "in_progress",
+                    "answered",
+                    "closed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "const": "open",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "patient_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Patient Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultationListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Consultations",
+        "tags": [
+          "consultations"
+        ]
+      }
+    },
+    "/api/v1/consultations/{id}": {
+      "get": {
+        "description": "Возвращает детали консультации, сообщения и последний черновик.",
+        "operationId": "get_consultation_api_v1_consultations__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "poll",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Poll",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultationDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Consultation",
+        "tags": [
+          "consultations"
+        ]
+      }
+    },
+    "/api/v1/consultations/{id}/attachments/{att_id}": {
+      "get": {
+        "description": "Выдаёт вложение консультации владельцу и добавляет защитные заголовки.",
+        "operationId": "download_attachment_api_v1_consultations__id__attachments__att_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "att_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Att Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "image/*": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download Attachment",
+        "tags": [
+          "attachments"
+        ]
+      }
+    },
+    "/api/v1/consultations/{id}/close": {
+      "post": {
+        "description": "Закрывает консультацию с указанием исхода и необязательной заметки.",
+        "operationId": "post_consultation_close_api_v1_consultations__id__close_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseConsultationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloseConsultationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Consultation Close",
+        "tags": [
+          "consultations"
+        ]
+      }
+    },
+    "/api/v1/consultations/{id}/llm-draft": {
+      "post": {
+        "description": "Ставит в очередь асинхронную генерацию черновика ответа врача.",
+        "operationId": "post_consultation_llm_draft_api_v1_consultations__id__llm_draft_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmArtifactQueuedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Consultation Llm Draft",
+        "tags": [
+          "llm"
+        ]
+      }
+    },
+    "/api/v1/consultations/{id}/messages": {
+      "post": {
+        "description": "Отправляет ответ врача пациенту в открытой консультации.",
+        "operationId": "post_consultation_message_api_v1_consultations__id__messages_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateConsultationMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateConsultationMessageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Consultation Message",
+        "tags": [
+          "consultations"
+        ]
+      }
+    },
+    "/api/v1/doctor/settings": {
+      "patch": {
+        "description": "Обновляет персональные настройки врача.",
+        "operationId": "patch_doctor_settings_api_v1_doctor_settings_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoctorSettingsUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoctorSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Patch Doctor Settings",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/doctor/telegram-bind-token": {
+      "post": {
+        "description": "Выпускает одноразовую ссылку для привязки Telegram врача.",
+        "operationId": "issue_telegram_bind_token_api_v1_doctor_telegram_bind_token_post",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelegramBindTokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Issue Telegram Bind Token",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/escalations": {
+      "get": {
+        "description": "Возвращает страницу эскалаций врача по статусу, причине и пациенту.",
+        "operationId": "get_escalations_api_v1_escalations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "open",
+                    "ack",
+                    "closed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reason",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "miss_streak",
+                    "low_rate",
+                    "red_flag",
+                    "unreachable",
+                    "sla",
+                    "delivery_dead"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reason"
+            }
+          },
+          {
+            "in": "query",
+            "name": "patient_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Patient Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EscalationListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Escalations",
+        "tags": [
+          "escalations"
+        ]
+      }
+    },
+    "/api/v1/escalations/{id}/ack": {
+      "post": {
+        "description": "Подтверждает взятие эскалации врачом в работу.",
+        "operationId": "post_escalation_ack_api_v1_escalations__id__ack_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EscalationActionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Escalation Ack",
+        "tags": [
+          "escalations"
+        ]
+      }
+    },
+    "/api/v1/escalations/{id}/close": {
+      "post": {
+        "description": "Закрывает эскалацию после отработки врачом.",
+        "operationId": "post_escalation_close_api_v1_escalations__id__close_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EscalationActionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Escalation Close",
+        "tags": [
+          "escalations"
+        ]
+      }
+    },
+    "/api/v1/health/live": {
+      "get": {
+        "description": "Проба живучести HTTP-процесса без внешних обращений.",
+        "operationId": "health_live_api_v1_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthLiveResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health Live",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "description": "Проверяет доступность PostgreSQL и Redis перед приёмом трафика.",
+        "operationId": "health_ready_api_v1_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health Ready",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/llm-artifacts/{artifact_id}": {
+      "get": {
+        "description": "Возвращает статус и результат LLM-артефакта.",
+        "operationId": "get_llm_artifact_status_api_v1_llm_artifacts__artifact_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artifact_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Artifact Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmArtifactResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Llm Artifact Status",
+        "tags": [
+          "llm"
+        ]
+      }
+    },
+    "/api/v1/metrics/export.csv": {
+      "get": {
+        "description": "Экспортирует обезличенные метрики пациентов текущего врача в формате CSV.",
+        "operationId": "get_metrics_export_csv_api_v1_metrics_export_csv_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 365,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Metrics Export Csv",
+        "tags": [
+          "metrics"
+        ]
+      }
+    },
+    "/api/v1/metrics/overview": {
+      "get": {
+        "description": "Возвращает сводные показатели приверженности и нагрузки по пациентам врача.",
+        "operationId": "get_metrics_overview_api_v1_metrics_overview_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 365,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsOverviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Metrics Overview",
+        "tags": [
+          "metrics"
+        ]
+      }
+    },
+    "/api/v1/patients": {
+      "get": {
+        "description": "Возвращает список пациентов врача с фильтрацией и сводными показателями.",
+        "operationId": "get_patients_api_v1_patients_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "invited",
+                    "active",
+                    "paused",
+                    "unreachable",
+                    "withdrawn"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 120,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Patients",
+        "tags": [
+          "patients"
+        ]
+      },
+      "post": {
+        "description": "Создаёт пациента, инвайт-ссылку и опционально стартовый план из шаблона.",
+        "operationId": "post_patient_api_v1_patients_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePatientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePatientResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Patient",
+        "tags": [
+          "patients"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}": {
+      "get": {
+        "description": "Возвращает карточку пациента и фиксирует факт просмотра в аудите.",
+        "operationId": "get_patient_api_v1_patients__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Patient",
+        "tags": [
+          "patients"
+        ]
+      },
+      "patch": {
+        "description": "Обновляет профиль пациента и пересчитывает будущие напоминания.",
+        "operationId": "patch_patient_api_v1_patients__id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePatientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Patch Patient",
+        "tags": [
+          "patients"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/consultations": {
+      "post": {
+        "description": "Открывает консультацию по инициативе врача для выбранного пациента.",
+        "operationId": "post_patient_consultation_api_v1_patients__id__consultations_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDoctorConsultationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateConsultationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Patient Consultation",
+        "tags": [
+          "patients"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/invites": {
+      "post": {
+        "description": "Выпускает новую одноразовую ссылку-приглашение для пациента.",
+        "operationId": "post_patient_invite_api_v1_patients__id__invites_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Patient Invite",
+        "tags": [
+          "patients"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/llm-summary": {
+      "post": {
+        "description": "Ставит в очередь асинхронную генерацию сводки по пациенту перед приёмом.",
+        "operationId": "post_patient_llm_summary_api_v1_patients__id__llm_summary_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmArtifactQueuedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Patient Llm Summary",
+        "tags": [
+          "llm"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/metrics": {
+      "get": {
+        "description": "Возвращает определения показателей плана и дневник измерений пациента.",
+        "operationId": "get_patient_metrics_api_v1_patients__id__metrics_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "metric_key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Metric Key"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 365,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientMetricsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Patient Metrics",
+        "tags": [
+          "patients"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/plan/complete": {
+      "post": {
+        "description": "Завершает активный план пациента и отменяет будущие напоминания.",
+        "operationId": "post_plan_complete_api_v1_patients__id__plan_complete_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanCompleteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Plan Complete",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/plan/pause": {
+      "post": {
+        "description": "Ставит план пациента на паузу либо возобновляет выполнение.",
+        "operationId": "post_plan_pause_api_v1_patients__id__plan_pause_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanPauseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanPauseResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Plan Pause",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/plan/versions": {
+      "get": {
+        "description": "Возвращает историю версий плана пациента.",
+        "operationId": "get_plan_versions_api_v1_patients__id__plan_versions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanVersionListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Plan Versions",
+        "tags": [
+          "plans"
+        ]
+      },
+      "post": {
+        "description": "Создаёт новую версию плана лечения пациента.",
+        "operationId": "post_plan_version_api_v1_patients__id__plan_versions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePlanVersionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePlanVersionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Plan Version",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/patients/{id}/triage": {
+      "get": {
+        "description": "Возвращает историю оценок триажа пациента.",
+        "operationId": "get_patient_triage_api_v1_patients__id__triage_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriageListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Patient Triage",
+        "tags": [
+          "patients"
+        ]
+      }
+    },
+    "/api/v1/protocols": {
+      "get": {
+        "description": "Возвращает системные и врачебные шаблоны клинических протоколов.",
+        "operationId": "get_protocols_api_v1_protocols_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtocolTemplateListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Protocols",
+        "tags": [
+          "protocols"
+        ]
+      }
+    },
+    "/api/v1/protocols/{id}": {
+      "get": {
+        "description": "Возвращает полное содержимое шаблона протокола.",
+        "operationId": "get_protocol_detail_api_v1_protocols__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtocolTemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Protocol Detail",
+        "tags": [
+          "protocols"
+        ]
+      }
+    }
+  }
+}
