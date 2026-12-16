@@ -1,0 +1,444 @@
+version: "1.0.0"
+split: "holdout"
+description: "Synthetic clinical triage vignettes (holdout split, 38 cases across 3 illustrative protocols, zero real PHI/PII)"
+vignettes:
+  - id: hold_po_01
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: routine_ok
+    description: "Pain-free recovery check-in at 36.5 C with clean wound."
+    answers:
+      pain_0_10: 0
+      body_temp: 36.5
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_po_02
+    protocol_slug: post_op_recovery
+    mode: metric
+    category: boundary
+    description: "Metrics at 37.2 C and pain 3/10 stay within ok limits."
+    metrics:
+      body_temp: 37.2
+      pain_0_10: 3
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_po_03
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: watch
+    description: "Moderate pain (5/10) with mild fever (37.4 C) lands in watch."
+    answers:
+      pain_0_10: 5
+      body_temp: 37.4
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: hold_po_04
+    protocol_slug: post_op_recovery
+    mode: metric
+    category: boundary
+    description: "Metrics at 37.8 C and pain 6/10 enter contact_doctor."
+    metrics:
+      body_temp: 37.8
+      pain_0_10: 6
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: hold_po_05
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: invalid_data
+    description: "String value for numeric pain_0_10 causes fail-safe contact_doctor."
+    answers:
+      pain_0_10: "high"
+      body_temp: 36.6
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: hold_po_06
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: urgent_structured
+    description: "Purulent wound discharge triggers urgent surgical escalation."
+    answers:
+      pain_0_10: 6
+      body_temp: 37.9
+      wound_state: "purulent"
+      feeling: "much_worse"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_po_07
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: urgent_free_text
+    description: "Free-text about blood-soaked dressing and severe chills escalates to urgent."
+    free_text: "Кровь пропитала повязку и начался сильный озноб"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_htn_01
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: routine_ok
+    description: "Calm check-in with 118/76 BP, pulse 64, and no complaints."
+    answers:
+      systolic_bp: 118
+      diastolic_bp: 76
+      pulse: 64
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "none"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_htn_02
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: routine_ok
+    description: "Routine metric log (132/84, pulse 78) stays in ok range."
+    metrics:
+      systolic_bp: 132
+      diastolic_bp: 84
+      pulse: 78
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_htn_03
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: watch
+    description: "Elevated BP metrics (148/92, pulse 86) map to watch."
+    metrics:
+      systolic_bp: 148
+      diastolic_bp: 92
+      pulse: 86
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: hold_htn_04
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: contact_doctor
+    description: "High BP (165/104) combined with tachycardia (124) needs doctor review."
+    metrics:
+      systolic_bp: 165
+      diastolic_bp: 104
+      pulse: 124
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: hold_htn_05
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: invalid_data
+    description: "Below-minimum BP metrics (45/20) fail safe to contact_doctor."
+    metrics:
+      systolic_bp: 45
+      diastolic_bp: 20
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: hold_htn_06
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: urgent_with_invalid
+    description: "Crisis systolic BP (195) and focal neuro free-text override invalid pulse text."
+    answers:
+      systolic_bp: 195
+      pulse: "fast"
+    free_text: "Немеет половина лица и потеря зрения"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_abx_01
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: routine_ok
+    description: "Uneventful check-in at 36.6 C with no rash and good GI tolerance."
+    answers:
+      body_temp: 36.6
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_abx_02
+    protocol_slug: antibiotic_course
+    mode: metric
+    category: boundary
+    description: "Metric temp of 37.4 C remains at the top of ok."
+    metrics:
+      body_temp: 37.4
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_abx_03
+    protocol_slug: antibiotic_course
+    mode: metric
+    category: watch
+    description: "Standalone temperature of 37.9 C maps to watch."
+    metrics:
+      body_temp: 37.9
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: hold_abx_04
+    protocol_slug: antibiotic_course
+    mode: adherence
+    category: contact_doctor
+    description: "Two missed antibiotic doses in a row trigger doctor contact."
+    adherence:
+      consecutive_missed: 2
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: hold_abx_05
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: invalid_data
+    description: "Blank whitespace skin_rash answer falls back to fail-safe contact_doctor."
+    answers:
+      body_temp: 36.8
+      allergy_edema_or_breathing: false
+      skin_rash: "   "
+      gi_tolerance: "good"
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: hold_abx_06
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: urgent_with_invalid
+    description: "Edema flag wins urgent even when body_temp is NaN and gi_tolerance is absent."
+    answers:
+      body_temp: .nan
+      allergy_edema_or_breathing: true
+      skin_rash: "none"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_abx_07
+    protocol_slug: antibiotic_course
+    mode: free_text
+    category: urgent_free_text
+    description: "Patient note about swollen lips and dysphagia triggers urgent allergy response."
+    free_text: "Внезапно опухли губы и появилось затруднённое глотание"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_po_08
+    protocol_slug: post_op_recovery
+    mode: metric
+    category: contact_doctor
+    description: "Hypothermia reading (35.1 C) routes to doctor contact."
+    metrics:
+      body_temp: 35.1
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: hold_po_09
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: urgent_free_text
+    description: "Paraphrased free-text reporting 39.4 C fever and weakness escalates to urgent."
+    free_text: "Температура поднялась до 39.4, сильная слабость"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_htn_07
+    protocol_slug: hypertension_chronic
+    mode: free_text
+    category: urgent_free_text
+    description: "Free-text phrasing of 185/115 BP with dizziness triggers urgent alert."
+    free_text: "Тонометр показывает давление 185 на 115, кружится голова"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_htn_08
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: invalid_data
+    description: "Inverted BP metrics (95/105) fail safe to contact_doctor."
+    metrics:
+      systolic_bp: 95
+      diastolic_bp: 105
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: hold_htn_09
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: urgent_structured
+    description: "Severe bradycardia metric (pulse 36) escalates to urgent."
+    metrics:
+      pulse: 36
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_abx_08
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: invalid_data
+    description: "Russian string passed for boolean allergy question triggers fail-safe fallback."
+    answers:
+      body_temp: 36.7
+      allergy_edema_or_breathing: "да"
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: hold_po_10
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: urgent_free_text
+    description: "Natural Russian paraphrase reporting wound dehiscence and bleeding escalates to urgent."
+    free_text: "Кажется, разошлись швы и кровит рана после прогулки"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_po_11
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: urgent_free_text
+    description: "High fever formatted with colon separator ('температура: 39.5') escalates to urgent."
+    free_text: "Температура: 39.5, знобит и болит область операции"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_po_12
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: urgent_free_text
+    description: "Paraphrased active suture bleeding ('идет кровь из шва') escalates to urgent."
+    free_text: "Из шва идет кровь, повязка быстро намокла"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_po_13
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: routine_ok
+    description: "Explicit negation of wound bleeding with normal temperature stays ok."
+    free_text: "Шов сухой, рана не кровит, температура 36.7"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_htn_10
+    protocol_slug: hypertension_chronic
+    mode: free_text
+    category: urgent_free_text
+    description: "Natural chest pain and air hunger paraphrase escalates to urgent."
+    free_text: "Сильно болит грудная клетка и не хватает воздуха"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_htn_11
+    protocol_slug: hypertension_chronic
+    mode: free_text
+    category: urgent_free_text
+    description: "Latin homoglyphs mixed into Cyrillic chest pain text still trigger urgent."
+    free_text: "Сильная бoль в гpуди и cильнaя oдышка"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_htn_12
+    protocol_slug: hypertension_chronic
+    mode: free_text
+    category: routine_ok
+    description: "Negated chest pain denial with normal BP does not cause false urgent."
+    free_text: "Нет, боль в груди меня не беспокоит, давление 125/80"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: hold_htn_13
+    protocol_slug: hypertension_chronic
+    mode: free_text
+    category: urgent_free_text
+    description: "Un-negated chest pain followed by negated clause ('нет сил дышать') preserves urgent."
+    free_text: "Боль в груди, нет сил дышать после лестницы"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_abx_09
+    protocol_slug: antibiotic_course
+    mode: free_text
+    category: urgent_free_text
+    description: "Paraphrased facial and throat swelling triggers urgent allergy alert."
+    free_text: "После утренней таблетки отекло лицо и отекает горло"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_abx_10
+    protocol_slug: antibiotic_course
+    mode: free_text
+    category: urgent_free_text
+    description: "Reversed temperature phrasing ('39.5 температура') with dash triggers urgent."
+    free_text: "39.5 температура - держится уже два часа"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_abx_11
+    protocol_slug: antibiotic_course
+    mode: free_text
+    category: urgent_free_text
+    description: "Paraphrased hematemesis and syncope ('рвет кровью', 'потеря сознания') trigger urgent."
+    free_text: "Меня рвет кровью и была потеря сознания"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: hold_abx_12
+    protocol_slug: antibiotic_course
+    mode: free_text
+    category: routine_ok
+    description: "Negated red flags alongside non-BP dosage ratio ('доза 200/50') stay ok."
+    free_text: "Боли в груди нет, отека лица нет, принимаю доза 200/50 по схеме"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default

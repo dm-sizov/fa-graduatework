@@ -1,0 +1,621 @@
+version: "1.0.0"
+split: "dev"
+description: "Synthetic clinical triage vignettes (dev split, 47 cases across 3 illustrative protocols, zero real PHI/PII)"
+vignettes:
+  - id: dev_po_01
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: routine_ok
+    description: "Routine check-in with low pain (1/10), afebrile temp, clean incision, and good mood."
+    answers:
+      pain_0_10: 1
+      body_temp: 36.6
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_po_02
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: routine_ok
+    description: "Stable recovery day with mild pain (2/10) and temp 36.9 C."
+    answers:
+      pain_0_10: 2
+      body_temp: 36.9
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_po_03
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: boundary
+    description: "Right below the watch cutoff: pain 3/10 and temperature 37.2 C."
+    answers:
+      pain_0_10: 3
+      body_temp: 37.2
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_po_04
+    protocol_slug: post_op_recovery
+    mode: metric
+    category: routine_ok
+    description: "Normal temperature (36.7 C) and no pain reported via metrics."
+    metrics:
+      body_temp: 36.7
+      pain_0_10: 0
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_po_05
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: routine_ok
+    description: "Calm patient note confirming dressing change without red-flag phrases."
+    free_text: "Спасибо, чувствую себя спокойно, перевязку сделал"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_po_06
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: boundary
+    description: "Exact entry into watch level: pain 4/10 and temperature 37.3 C."
+    answers:
+      pain_0_10: 4
+      body_temp: 37.3
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_po_07
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: watch
+    description: "Mild incision redness and slightly worse wellbeing while temperature stays normal."
+    answers:
+      pain_0_10: 2
+      body_temp: 36.8
+      wound_state: "redness"
+      feeling: "slightly_worse"
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_po_08
+    protocol_slug: post_op_recovery
+    mode: metric
+    category: boundary
+    description: "Metric readings at the top of the watch band (37.7 C, pain 5/10)."
+    metrics:
+      body_temp: 37.7
+      pain_0_10: 5
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_po_09
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: boundary
+    description: "High-end contact_doctor check-in (pain 7/10, fever 38.4 C) one step below urgent."
+    answers:
+      pain_0_10: 7
+      body_temp: 38.4
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_po_10
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: contact_doctor
+    description: "Much worse overall feeling escalates to doctor review even at 37.0 C."
+    answers:
+      pain_0_10: 3
+      body_temp: 37.0
+      wound_state: "clean"
+      feeling: "much_worse"
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_po_11
+    protocol_slug: post_op_recovery
+    mode: adherence
+    category: contact_doctor
+    description: "Three consecutive missed doses escalate to doctor contact."
+    adherence:
+      consecutive_missed: 3
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_po_12
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: invalid_data
+    description: "Check-in omits required body_temp, falling back to safe doctor contact."
+    answers:
+      pain_0_10: 2
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: dev_po_13
+    protocol_slug: post_op_recovery
+    mode: metric
+    category: invalid_data
+    description: "Implausible body_temp metric (44.0 C) routes to fail-safe doctor review."
+    metrics:
+      body_temp: 44.0
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: dev_po_14
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: boundary
+    description: "Severe pain (8/10) and fever at 38.5 C cross the urgent threshold."
+    answers:
+      pain_0_10: 8
+      body_temp: 38.5
+      wound_state: "clean"
+      feeling: "good"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_po_15
+    protocol_slug: post_op_recovery
+    mode: checkin
+    category: urgent_with_invalid
+    description: "Active wound bleeding takes priority over out-of-range pain (99) and blank feeling."
+    answers:
+      wound_state: "bleeding"
+      pain_0_10: 99
+      feeling: ""
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_po_16
+    protocol_slug: post_op_recovery
+    mode: free_text
+    category: urgent_free_text
+    description: "Free-text report of wound dehiscence and ongoing bleeding hits urgent red flag."
+    free_text: "Помогите, у меня шов разошёлся и кровь не останавливается!"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_htn_01
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: routine_ok
+    description: "Baseline check-in with 122/78 BP, pulse 68, and no complaints."
+    answers:
+      systolic_bp: 122
+      diastolic_bp: 78
+      pulse: 68
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "none"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_htn_02
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: boundary
+    description: "Top of the ok range: 139/89 BP and pulse 99 with no symptoms."
+    answers:
+      systolic_bp: 139
+      diastolic_bp: 89
+      pulse: 99
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "none"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_htn_03
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: boundary
+    description: "Lower edge of normal hemodynamic range (systolic 90, pulse 50)."
+    answers:
+      systolic_bp: 90
+      diastolic_bp: 60
+      pulse: 50
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "none"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_htn_04
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: routine_ok
+    description: "Standard metric entry showing 128/82 BP and pulse 72."
+    metrics:
+      systolic_bp: 128
+      diastolic_bp: 82
+      pulse: 72
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_htn_05
+    protocol_slug: hypertension_chronic
+    mode: free_text
+    category: routine_ok
+    description: "Ordinary post-rest BP note containing no urgent triggers."
+    free_text: "Измерил давление после отдыха, жалоб нет"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_htn_06
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: boundary
+    description: "Systolic BP reaches 140, crossing into watch territory."
+    answers:
+      systolic_bp: 140
+      diastolic_bp: 85
+      pulse: 74
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "none"
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_htn_07
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: watch
+    description: "Elevated diastolic BP (94), pulse 105, and mild headache fall under watch."
+    answers:
+      systolic_bp: 134
+      diastolic_bp: 94
+      pulse: 105
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "mild"
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_htn_08
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: boundary
+    description: "Highest watch metrics (159/99, pulse 119) right under contact_doctor."
+    metrics:
+      systolic_bp: 159
+      diastolic_bp: 99
+      pulse: 119
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_htn_09
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: boundary
+    description: "Markedly elevated BP (179/119) sitting just beneath the urgent crisis cutoff."
+    answers:
+      systolic_bp: 179
+      diastolic_bp: 119
+      pulse: 84
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "none"
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_htn_10
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: contact_doctor
+    description: "Low systolic BP (85), bradycardia (46), and severe dizziness call for doctor contact."
+    answers:
+      systolic_bp: 85
+      diastolic_bp: 55
+      pulse: 46
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "severe"
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_htn_11
+    protocol_slug: hypertension_chronic
+    mode: adherence
+    category: contact_doctor
+    description: "Three missed doses in a row prompt physician outreach."
+    adherence:
+      consecutive_missed: 3
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_htn_12
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: invalid_data
+    description: "Null systolic_bp answer falls back to fail-safe contact_doctor."
+    answers:
+      systolic_bp: null
+      diastolic_bp: 80
+      pulse: 70
+      chest_pain_or_neuro: false
+      headache_or_dizziness: "none"
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: dev_htn_13
+    protocol_slug: hypertension_chronic
+    mode: metric
+    category: boundary
+    description: "Systolic metric hits 180 mmHg, meeting the hypertensive crisis rule."
+    metrics:
+      systolic_bp: 180
+      diastolic_bp: 105
+      pulse: 90
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_htn_14
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: urgent_structured
+    description: "Positive chest pain or neurological symptom flag escalates immediately to urgent."
+    answers:
+      systolic_bp: 150
+      diastolic_bp: 95
+      pulse: 88
+      chest_pain_or_neuro: true
+      headache_or_dizziness: "mild"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_htn_15
+    protocol_slug: hypertension_chronic
+    mode: free_text
+    category: urgent_free_text
+    description: "Patient message about chest tightness and shortness of breath triggers urgent alert."
+    free_text: "Сильно давит в груди и трудно дышать после подъёма"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_htn_16
+    protocol_slug: hypertension_chronic
+    mode: checkin
+    category: urgent_with_invalid
+    description: "Crisis diastolic BP (125) still yields urgent despite OOB systolic (300) and missing fields."
+    answers:
+      systolic_bp: 300
+      diastolic_bp: 125
+      chest_pain_or_neuro: false
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_abx_01
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: routine_ok
+    description: "Unremarkable check-in at 36.7 C with no rash and good GI tolerance."
+    answers:
+      body_temp: 36.7
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_abx_02
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: routine_ok
+    description: "Afebrile check-in at 37.1 C with clean skin and no GI symptoms."
+    answers:
+      body_temp: 37.1
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_abx_03
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: boundary
+    description: "Temperature 37.4 C sits just beneath the watch cutoff."
+    answers:
+      body_temp: 37.4
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_abx_04
+    protocol_slug: antibiotic_course
+    mode: metric
+    category: routine_ok
+    description: "Normal standalone body_temp metric (36.8 C)."
+    metrics:
+      body_temp: 36.8
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_abx_05
+    protocol_slug: antibiotic_course
+    mode: free_text
+    category: routine_ok
+    description: "Reassuring adherence message without allergy or fever red flags."
+    free_text: "Принял по расписанию, переношу курс спокойно"
+    expected_level: ok
+    expect_fail_safe: false
+    expected_reason: default
+
+  - id: dev_abx_06
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: boundary
+    description: "Low-grade fever at 37.5 C enters the watch tier."
+    answers:
+      body_temp: 37.5
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_abx_07
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: watch
+    description: "Mild nausea with normal temperature (37.0 C) routes to watch."
+    answers:
+      body_temp: 37.0
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "mild_nausea"
+    expected_level: watch
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_abx_08
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: boundary
+    description: "Fever at 38.9 C sits just under the urgent 39.0 C threshold."
+    answers:
+      body_temp: 38.9
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_abx_09
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: contact_doctor
+    description: "Local skin rash paired with severe diarrhea requires doctor follow-up."
+    answers:
+      body_temp: 37.0
+      allergy_edema_or_breathing: false
+      skin_rash: "mild_local"
+      gi_tolerance: "severe_diarrhea"
+    expected_level: contact_doctor
+    expect_fail_safe: false
+    expected_reason: rule_match
+
+  - id: dev_abx_10
+    protocol_slug: antibiotic_course
+    mode: metric
+    category: invalid_data
+    description: "NaN body_temp metric is rejected into fail-safe doctor contact."
+    metrics:
+      body_temp: .nan
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: dev_abx_11
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: invalid_data
+    description: "Boolean value passed for numeric body_temp activates fail-safe fallback."
+    answers:
+      body_temp: true
+      allergy_edema_or_breathing: false
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: contact_doctor
+    expect_fail_safe: true
+    expected_reason: insufficient_data
+
+  - id: dev_abx_12
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: urgent_structured
+    description: "Airway edema or breathing flag escalates straight to urgent."
+    answers:
+      body_temp: 37.2
+      allergy_edema_or_breathing: true
+      skin_rash: "none"
+      gi_tolerance: "good"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_abx_13
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: urgent_structured
+    description: "Widespread rash activates urgent allergy escalation."
+    answers:
+      body_temp: 37.4
+      allergy_edema_or_breathing: false
+      skin_rash: "widespread"
+      gi_tolerance: "good"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_abx_14
+    protocol_slug: antibiotic_course
+    mode: metric
+    category: boundary
+    description: "Metric temperature of 39.0 C hits the urgent fever boundary."
+    metrics:
+      body_temp: 39.0
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
+
+  - id: dev_abx_15
+    protocol_slug: antibiotic_course
+    mode: checkin
+    category: urgent_with_invalid
+    description: "Free-text throat swelling and hives win urgent over OOB temp (25.0 C) and blank rash."
+    answers:
+      body_temp: 25.0
+      skin_rash: ""
+    free_text: "После приёма начался отёк горла и крапивница по всему телу"
+    expected_level: urgent
+    expect_fail_safe: false
+    expected_reason: red_flag
