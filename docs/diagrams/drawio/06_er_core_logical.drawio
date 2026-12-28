@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="06_er_core_logical" name="06_er_core_logical">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="680">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="doctor (Врач)&#10;PK id : UUID&#10;UQ email : VARCHAR&#10;  password_hash : VARCHAR&#10;UQ telegram_chat_id : BIGINT&#10;  llm_enabled : BOOLEAN" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="34.0" y="24.0" width="236.0" height="162.0" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="patient (Пациент)&#10;PK id : UUID&#10;FK doctor_id (врач)&#10;UQ pseudo_id : UUID&#10;  display_name : VARCHAR&#10;UQ telegram_user_id : BIGINT&#10;  timezone, status, quiet_hours" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="326.0" y="24.0" width="254.0" height="178.0" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="consent (Согласие)&#10;PK id : UUID&#10;FK patient_id (пациент)&#10;  scope (вид согласия)&#10;  version, given_at, withdrawn_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="640.0" y="24.0" width="216.0" height="146.0" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="invite (Приглашение)&#10;PK id : UUID&#10;FK patient_id (пациент)&#10;UQ token_hash : VARCHAR&#10;  expires_at, used_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="886.0" y="24.0" width="204.0" height="146.0" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="plan (План лечения)&#10;PK id : UUID&#10;FK patient_id (пациент)&#10;FK template_id (шаблон)&#10;FK current_version_id&#10;  status (1 активный)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="34.0" y="264.0" width="236.0" height="162.0" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="plan_version (Версия плана)&#10;PK id : UUID&#10;FK plan_id (план)&#10;FK author_doctor_id (автор)&#10;  number : INT, change_note&#10;  faq_json, red_flag_keywords" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="326.0" y="264.0" width="254.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="plan_item (Пункт плана)&#10;PK id : UUID&#10;FK plan_version_id&#10;  kind, title, schedule JSONB&#10;  window_minutes : INT&#10;  remind/escalation_policy" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="640.0" y="264.0" width="216.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="triage_rule (Правило триажа)&#10;PK id : UUID&#10;FK plan_version_id&#10;  rule_code, priority : INT&#10;  condition : JSONB&#10;  level, is_red_flag : BOOL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="886.0" y="264.0" width="204.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="reminder_occurrence&#10;PK id : UUID&#10;FK plan_item_id, patient_id&#10;UQ (plan_item_id, due_at)&#10;  next_send_at, window_end&#10;  status, attempt, отсрочки" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="34.0" y="486.0" width="238.0" height="166.0" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="triage_session (Триаж)&#10;PK id : UUID&#10;FK patient_id, plan_version_id&#10;  trigger (источник запуска)&#10;  level, rule_ids JSONB&#10;  reason, inputs JSONB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9B2C2C;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="308.0" y="486.0" width="238.0" height="166.0" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="consultation (Консультация)&#10;PK id : UUID&#10;FK patient_id, doctor_id&#10;FK triage_session_id&#10;  status, outcome&#10;  sla_deadline_at, first_response_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="594.0" y="486.0" width="228.0" height="166.0" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="escalation (Эскалация)&#10;PK id : UUID&#10;FK patient_id, doctor_id&#10;  reason, level, status&#10;UQ dedup_key : VARCHAR&#10;  context JSONB, acked / closed" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="880.0" y="486.0" width="210.0" height="166.0" as="geometry" />
+        </mxCell>
+        <mxCell id="200" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="201" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="202" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.82;entryX=0.5;entryY=1;" edge="1" parent="1" source="3" target="5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="606.0" y="170.0" />
+              <mxPoint x="606.0" y="220.0" />
+              <mxPoint x="988.0" y="220.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="203" value="1 : N (1 активный)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="402.0" y="232.0" />
+              <mxPoint x="152.0" y="232.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="204" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERoneToMany;" edge="1" parent="1" source="6" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="205" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERoneToMany;" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="206" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.82;entryX=0.5;entryY=1;" edge="1" parent="1" source="7" target="9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="606.0" y="404.0" />
+              <mxPoint x="606.0" y="450.0" />
+              <mxPoint x="988.0" y="450.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="207" value="1 : N (формирование расписания)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="8" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="748.0" y="468.0" />
+              <mxPoint x="153.0" y="468.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="208" value="0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=ERzeroToOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="11" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="209" value="SLA&#10;(context)" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;startArrow=none;endArrow=none;" edge="1" parent="1" source="12" target="13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

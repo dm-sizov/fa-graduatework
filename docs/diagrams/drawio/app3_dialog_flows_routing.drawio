@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="app3_dialog_flows_routing" name="app3_dialog_flows_routing">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="830">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Вход по одноразовой ссылке-приглашению&#10;Предупреждение о статусе прототипа и Telegram,&#10;подтверждение двух раздельных согласий" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="444.0" y="20.0" width="312.0" height="76.0" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Активный профиль пациента&#10;Постоянное меню быстрых действий&#10;и интерактивные кнопки" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF7F1;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="444.0" y="142.0" width="312.0" height="74.0" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="1. Напоминания&#10;и план&#10;Кнопки под сообщением:&#10;Принял / Отложить /&#10;Пропустить (+ причина)&#10;→ учёт приверженности" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="34.0" y="262.0" width="176.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="2. Опрос&#10;самочувствия&#10;Пошаговый диалог&#10;(шкала, да/нет, число,&#10;выбор варианта, текст)&#10;→ оценка триажа" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="225.0" y="262.0" width="176.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="3. Показатели&#10;и прогресс&#10;Ввод показателя&#10;(АД, пульс, температура),&#10;проверка границ и&#10;сводка прогресса" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="416.0" y="262.0" width="176.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="4. «Нужен ли&#10;визит?»&#10;Самостоятельная оценка&#10;по правилам плана&#10;→ выбор одного из&#10;4 уровней срочности" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E7;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="607.0" y="262.0" width="176.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="5. Вопросы,&#10;памятки и FAQ&#10;Порядок проверки:&#10;1) тревога  2) дозы&#10;3) FAQ и памятки&#10;4) консультация (≤ 3 фото)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="798.0" y="262.0" width="176.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="6. Настройки и&#10;управление данными&#10;Тихие часы, часовой пояс,&#10;названия лекарств, пауза,&#10;отзыв согласия и удаление&#10;ПДн (2-шаговое подтвержд.)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#4B5563;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="989.0" y="262.0" width="176.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Матрица маршрутизации обращений (четыре уровня срочности)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=10;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="34.0" y="472.0" width="1131.0" height="190.0" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Уровень 1: норма&#10;Штатное течение.&#10;Рекомендация из плана.&#10;Запись в историю&#10;без тревоги врачу." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF7F1;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="508.0" width="256.0" height="138.0" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Уровень 2: наблюдение&#10;Небольшие отклонения.&#10;Совет из протокола и&#10;рекомендация повторного&#10;самоконтроля." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="331.0" y="508.0" width="256.0" height="138.0" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Уровень 3: связь с врачом&#10;Нужна оценка врача&#10;(в т.ч. при неполных&#10;данных). Консультация,&#10;срок ответа и уведомление." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E7;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="610.0" y="508.0" width="256.0" height="138.0" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Уровень 4: срочно&#10;Критический симптом.&#10;Фиксированный текст&#10;вызова 103 / 112 и&#10;срочная эскалация врачу." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCEEEE;strokeColor=#9B2C2C;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="889.0" y="508.0" width="256.0" height="138.0" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Порядок 10 роутеров aiogram (ROUTER_ORDER) — приоритет red_flag_guard строго ДО всех диалоговых хендлеров" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=10;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="34.0" y="684.0" width="1131.0" height="126.0" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="1. start" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="722.0" width="84.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="2. doctor_alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="150.0" y="722.0" width="96.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="3. reminders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="262.0" y="722.0" width="88.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="4. settings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="366.0" y="722.0" width="84.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="5. red_flag_guard&#10;(ПРИОРИТЕТ 103/112)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCEEEE;strokeColor=#9B2C2C;strokeWidth=2;fontFamily=Arial;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="466.0" y="718.0" width="136.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="6. menu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#4B5563;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="722.0" width="82.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="7. settings_text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#4B5563;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="718.0" y="722.0" width="98.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="8. checkin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#4B5563;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="832.0" y="722.0" width="86.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="9. metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#4B5563;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="934.0" y="722.0" width="86.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="10. consultation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#4B5563;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1036.0" y="722.0" width="112.0" height="44.0" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="Команды и inline-кнопки (1–4)   |   Перехват опасных симптомов (5)   |   Диалоговые и текстовые хендлеры (6–10)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=8;fontStyle=2;fontColor=#4B5563;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="778.0" width="1098.0" height="22.0" as="geometry" />
+        </mxCell>
+        <mxCell id="200" value="согласия получены" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="201" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600.0" y="238.0" />
+              <mxPoint x="122.0" y="238.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="202" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600.0" y="238.0" />
+              <mxPoint x="313.0" y="238.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="203" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600.0" y="238.0" />
+              <mxPoint x="504.0" y="238.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="204" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600.0" y="238.0" />
+              <mxPoint x="695.0" y="238.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="205" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600.0" y="238.0" />
+              <mxPoint x="886.0" y="238.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="206" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600.0" y="238.0" />
+              <mxPoint x="1077.0" y="238.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="210" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="5" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="211" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.42;entryY=0;" edge="1" parent="1" source="6" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="212" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.58;entryY=0;" edge="1" parent="1" source="7" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="213" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="8" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="230" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.1;" edge="1" parent="1" source="31" target="32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="231" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.1;" edge="1" parent="1" source="32" target="33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="232" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.1;" edge="1" parent="1" source="33" target="34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="233" value="" style="rounded=0;html=1;strokeColor=#9B2C2C;strokeWidth=1.4;" edge="1" parent="1" source="34" target="35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="234" value="" style="rounded=0;html=1;strokeColor=#9B2C2C;strokeWidth=1.4;" edge="1" parent="1" source="35" target="36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="235" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.1;" edge="1" parent="1" source="36" target="37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="236" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.1;" edge="1" parent="1" source="37" target="38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="237" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.1;" edge="1" parent="1" source="38" target="39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="238" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.1;" edge="1" parent="1" source="39" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

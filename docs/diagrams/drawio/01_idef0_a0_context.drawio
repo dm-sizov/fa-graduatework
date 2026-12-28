@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="01_idef0_a0_context" name="01_idef0_a0_context">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="560">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Межвизитное информационное&#10;сопровождение пациента&#10;и маршрутизация обращений" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;strokeWidth=1.5;dashed=0;fontFamily=Arial;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350.0" y="184.0" width="460.0" height="190.0" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="A0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="764.0" y="340.0" width="46.0" height="34.0" as="geometry" />
+        </mxCell>
+        <mxCell id="200" value="Назначения врача&#10;и план лечения" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.22;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28.0" y="226.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="201" value="Отметки приёма&#10;(принял / отложить / пропустить)" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28.0" y="279.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="202" value="Ответы опросов, показатели&#10;и вопросы пациента" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.78;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28.0" y="332.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="203" value="ФЗ № 152-ФЗ, ФЗ № 323-ФЗ,&#10;Приказы № 290н, № 965н" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.14;entryY=0;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="414.0" y="26.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="204" value="Протоколы лечения&#10;и правила безопасности" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580.0" y="26.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="205" value="Согласие пациента&#10;на обработку данных" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.86;entryY=0;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.0" y="26.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="206" value="Напоминания, рекомендации&#10;и инструкция 103 / 112" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.22;" edge="1" parent="1" source="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1132.0" y="226.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="207" value="Эскалации и ответы врача&#10;по консультациям" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;" edge="1" parent="1" source="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1132.0" y="279.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="208" value="Обезличенная статистика&#10;и журнал событий (CSV)" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.78;" edge="1" parent="1" source="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1132.0" y="332.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="209" value="Лечащий врач&#10;(веб-кабинет)" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.14;entryY=1;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="414.0" y="534.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="210" value="Прототип системы&#10;(чат-бот и сервер)" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=1;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580.0" y="534.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="211" value="PostgreSQL, Redis&#10;и Telegram Bot API" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;entryX=0.86;entryY=1;" edge="1" parent="1" target="2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.0" y="534.0" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

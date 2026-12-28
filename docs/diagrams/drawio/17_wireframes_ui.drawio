@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="17_wireframes_ui" name="17_wireframes_ui">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="610">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="А) Экран пациента (Telegram-бот)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=10;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="26.0" y="18.0" width="348.0" height="572.0" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Помощник пациента  |  Прототип" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="48.0" y="62.0" width="304.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Напоминание по плану (09:00)&#10;Приём по плану № 1 (утро).&#10;Окно выполнения: до 10:30.&#10;&#10;При пропуске: выбор причины (опц.)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;align=left;" vertex="1" parent="1">
+          <mxGeometry x="48.0" y="126.0" width="304.0" height="112.0" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Принял" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF7F1;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="48.0" y="252.0" width="96.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Отложить" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF6E7;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="152.0" y="252.0" width="96.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Пропустить" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="256.0" y="252.0" width="96.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Опрос «Нужен ли визит?»&#10;Оцените боль от 0 до 10:&#10;Ответ: 8, уровень: СРОЧНО&#10;&#10;Обратитесь за неотложной&#10;помощью: вызовите 103 / 112." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCEEEE;strokeColor=#9B2C2C;dashed=0;fontFamily=Arial;fontSize=8;align=left;" vertex="1" parent="1">
+          <mxGeometry x="48.0" y="308.0" width="304.0" height="126.0" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Постоянное меню:&#10;План | Опрос | Показатели&#10;Прогресс | Частые вопросы&#10;Написать врачу | Настройки" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;dashed=1;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="48.0" y="454.0" width="304.0" height="114.0" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Б) Рабочее место врача (веб-кабинет)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=10;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="412.0" y="18.0" width="702.0" height="572.0" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Исследовательский прототип • Не является медицинским изделием • Не заменяет консультацию врача" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E7;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="428.0" y="58.0" width="670.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Навигация (сайдбар):&#10;&#10;• Пациенты&#10;• Консультации [3]&#10;• Эскалации [2]&#10;• Показатели и CSV" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="428.0" y="108.0" width="166.0" height="464.0" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Профиль врача&#10;Иванова А.С.&#10;ivanova@clinic.ru&#10;● Telegram привязан&#10;&#10;[Настройки]  [Выход]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=8;align=left;" vertex="1" parent="1">
+          <mxGeometry x="438.0" y="428.0" width="146.0" height="132.0" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Карточка: Пациент № 4 (в. 2)  [Редактировать] [Изменить план] [Сводка ИИ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="608.0" y="108.0" width="490.0" height="128.0" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Приверженность 7 дн.&#10;86 % (12 из 14)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF7F1;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="158.0" width="146.0" height="64.0" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Последний триаж&#10;СРОЧНО (боль ≥ 8)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCEEEE;strokeColor=#9B2C2C;dashed=0;fontFamily=Arial;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780.0" y="158.0" width="148.0" height="64.0" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Эскалация № 19&#10;[Взял в работу]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E7;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="942.0" y="158.0" width="144.0" height="64.0" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Динамика показателей и опросов&#10;• Боль (0–10): 3 → 4 → 8&#10;• Температура: 36,7 → 38,6 °C&#10;• Шов: покраснение&#10;&#10;Сработавшие правила:&#10;высокая боль, температура" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="608.0" y="250.0" width="238.0" height="150.0" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Диалог консультации&#10;[Начать консультацию]&#10;Пациент: «Болит шов, фото»&#10;[Прикреплённое фото]&#10;&#10;[Черновик ответа (ИИ): проверить]&#10;Поле ответа → [Отправить]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="860.0" y="250.0" width="238.0" height="150.0" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Завершение консультации и история версий плана:&#10;Исход:  (•) Решено дистанционно   ( ) Изменён план лечения   ( ) Нужен очный визит&#10;История версий: в. 1 (01.12, шаблон) → в. 2 (04.12, уточнено расписание приёма)&#10;Журнал отметок, опросов и прямая ссылка из Telegram-оповещения" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="608.0" y="416.0" width="490.0" height="156.0" as="geometry" />
+        </mxCell>
+        <mxCell id="200" value="" style="rounded=0;html=1;strokeColor=#2B5B84;strokeWidth=1.2;dashed=1;dashPattern=6 4;startArrow=classic;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="2" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="10_c4_context" name="10_c4_context">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1080" pageHeight="560">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Пациент&#10;[Пользователь]&#10;&#10;Получает напоминания, проходит&#10;опросы и задаёт вопросы в Telegram" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="34.0" y="28.0" width="268.0" height="122.0" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Лечащий врач&#10;[Пользователь]&#10;&#10;Ведёт планы и консультации в&#10;веб-кабинете; получает оповещения" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="406.0" y="28.0" width="268.0" height="122.0" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Администратор&#10;[Пользователь]&#10;&#10;Создаёт учётные записи врачей и загружает&#10;шаблоны протоколов через консоль" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="778.0" y="28.0" width="268.0" height="122.0" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Прототип диалоговой системы сопровождения пациентов&#10;[Программная система]&#10;&#10;Планирование напоминаний, оценка срочности (триаж),&#10;консультации, эскалации, аудит и статистика" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF7F1;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="316.0" y="226.0" width="468.0" height="132.0" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Telegram Bot API&#10;[Внешняя программная система]&#10;&#10;Доставка сообщений, кнопок и оповещений&#10;в мессенджер пациента и врача" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#4B5563;dashed=1;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="76.0" y="428.0" width="380.0" height="104.0" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Облачный сервис ИИ РФ (опционально)&#10;[Внешняя система: YandexGPT]&#10;&#10;Подготовка черновиков и сводок врача&#10;строго через шлюз обезличивания" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF6E7;strokeColor=#8A6116;dashed=1;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="624.0" y="428.0" width="380.0" height="104.0" as="geometry" />
+        </mxCell>
+        <mxCell id="200" value="Отправляет отметки и&#10;читает сообщения [Telegram]" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=classic;endArrow=classic;exitX=0.45;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="2" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="205" value="Доставляет срочные оповещения&#10;и ссылки [Telegram]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2B5B84;strokeWidth=1.2;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FFFFFF;exitX=0.52;exitY=0;entryX=0.14;entryY=1;" edge="1" parent="1" source="6" target="3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="76.0" y="-120.0" as="offset" />
+            <Array as="points">
+              <mxPoint x="274.0" y="186.0" />
+              <mxPoint x="444.0" y="186.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="201" value="Работает в веб-кабинете&#10;[HTTPS / JSON]" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.62;exitY=1;entryX=0.55;entryY=0;" edge="1" parent="1" source="3" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="202" value="Выполняет команды&#10;управления [консоль]" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.4;exitY=1;entryX=0.88;entryY=0;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="203" value="Отправляет и принимает&#10;обновления [HTTPS / Bot API]" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;startArrow=classic;endArrow=classic;exitX=0.25;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="5" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="204" value="Обезличенный запрос&#10;[HTTPS, при вкл. ИИ]" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.75;exitY=1;entryX=0.4;entryY=0;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

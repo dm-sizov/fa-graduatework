@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="14_deid_llm_pipeline" name="14_deid_llm_pipeline">
+    <mxGraphModel dx="1220" dy="560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="560">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Запрос врача:&#10;черновик ответа (L3)&#10;или сводка (L4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="26.0" y="102.0" width="180.0" height="106.0" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Включены флаги&#10;ИИ у системы&#10;и у врача?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1F24;dashed=0;fontFamily=Arial;fontSize=8;" vertex="1" parent="1">
+          <mxGeometry x="236.0" y="88.0" width="166.0" height="134.0" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Шлюз обезличивания&#10;• даты → «день N плана»&#10;• удаление ФИО, телефонов,&#10;  адресов и документов&#10;• блокировка при сомнении" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF7F1;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="454.0" y="84.0" width="234.0" height="142.0" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Защита от сбоев&#10;(пауза 60 с после&#10;3 ошибок,&#10;таймаут 15 с)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E7;strokeColor=#8A6116;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="748.0" y="94.0" width="186.0" height="122.0" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Сервис ИИ:&#10;YandexGPT&#10;(РФ, без обучения)&#10;или тест-заглушка" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#1B1F24;dashed=1;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1008.0" y="94.0" width="198.0" height="122.0" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Безопасный запасной сценарий&#10;• переход к ручному ответу врача или шаблону сводки&#10;• запись причины отказа в журнал событий (без текста)&#10;• работа напоминаний и триажа не прерывается" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCEEEE;strokeColor=#9B2C2C;dashed=0;fontFamily=Arial;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="128.0" y="370.0" width="380.0" height="136.0" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Валидатор ответа ИИ (L3/L4)&#10;• все числа и препараты есть во входе&#10;• нет новых лечебных указаний&#10;• контроль длины и русского языка" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF7F1;strokeColor=#2E6B47;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580.0" y="370.0" width="234.0" height="136.0" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Обратная подстановка&#10;(reassemble) в ОЗУ&#10;• восстановление токенов&#10;  только локально в памяти" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860.0" y="376.0" width="184.0" height="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Выдача врачу&#10;с пометкой&#10;«Подготовлено&#10;ИИ»" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#2B5B84;dashed=0;fontFamily=Arial;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1084.0" y="384.0" width="124.0" height="108.0" as="geometry" />
+        </mxCell>
+        <mxCell id="200" value="" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="201" value="Да" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="202" value="Нет (выкл.)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="3" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="319.0" y="294.0" />
+              <mxPoint x="223.0" y="294.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="203" value="без ПДн" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="204" value="риск утечки ПДн" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9B2C2C;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;entryX=0.62;entryY=0;" edge="1" parent="1" source="4" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="536.0" y="294.0" />
+              <mxPoint x="364.0" y="294.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="205" value="запрос" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.32;entryX=0;entryY=0.32;" edge="1" parent="1" source="5" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="206" value="ответ" style="rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.7;entryX=1;entryY=0.7;" edge="1" parent="1" source="6" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="207" value="таймаут / 3 ошибки" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9B2C2C;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;entryX=0.88;entryY=0;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="785.0" y="324.0" />
+              <mxPoint x="462.0" y="324.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="208" value="ответ модели" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1B1F24;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="5" target="8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="878.0" y="294.0" />
+              <mxPoint x="697.0" y="294.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="209" value="Нарушение" style="rounded=0;html=1;strokeColor=#9B2C2C;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="8" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="210" value="ОК" style="rounded=0;html=1;strokeColor=#2E6B47;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="8" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="211" value="" style="rounded=0;html=1;strokeColor=#2B5B84;strokeWidth=1.2;" edge="1" parent="1" source="10" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="212" value="таблица соответствий в ОЗУ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2B5B84;strokeWidth=1.1;dashed=1;dashPattern=6 4;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="4" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630.0" y="264.0" />
+              <mxPoint x="952.0" y="264.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
